@@ -127,7 +127,7 @@ strong { font-weight: 600; }
 }
 .skip:focus { top: 14px; }
 
-.label, .brand, .work-line, .note-label, .letter h2, .case-meta dt, .step-num { font-family: var(--font-label); }
+.label, .brand, .work-line, .letter h2, .case-meta dt, .step-num { font-family: var(--font-label); }
 .label {
   font-size: 12px; line-height: 1.4; letter-spacing: 0.22em; text-transform: uppercase;
   font-weight: 500; color: var(--muted); margin: 0;
@@ -348,26 +348,6 @@ strong { font-weight: 600; }
 .enter span { transition: translate 0.5s var(--ease-out); color: var(--accent); }
 .enter:hover span { translate: 6px 0; }
 
-/* A page from her notebook: ruled, a margin line, set down on the table at a slight angle */
-.note {
-  --tilt: -1.4deg;
-  position: relative; rotate: var(--tilt);
-  background-color: var(--paper); color: var(--paper-ink);
-  background-image:
-    linear-gradient(to right, transparent 34px, rgb(94 42 48 / 0.35) 34px, rgb(94 42 48 / 0.35) 35px, transparent 35px),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgb(74 56 48 / 0.13) 29px, rgb(74 56 48 / 0.13) 30px);
-  background-position: 0 0, 0 51px;
-  padding: 20px 26px 30px 52px; border-radius: 3px;
-  font-size: 17px; line-height: 30px; font-style: italic;
-  box-shadow: 0 34px 50px -30px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 255 255 / 0.4) inset;
-  transition: rotate 0.8s var(--ease-out);
-}
-.note:hover { rotate: 0deg; }
-.note-label {
-  font-style: normal; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
-  color: var(--oxblood); line-height: 30px; margin: 0;
-}
-
 .ps-email {
   display: inline-block; margin: 22px 0 18px;
   font-size: clamp(28px, 3.6vw, 52px); font-style: italic; font-weight: 300; letter-spacing: -0.015em; line-height: 1.1;
@@ -438,8 +418,6 @@ strong { font-weight: 600; }
 .case-hero > .label { grid-column: 1 / -1; color: var(--accent); }
 .case-title { grid-column: 1 / 9; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
-.case-dek { grid-column: 1 / 8; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.4; font-weight: 300; font-style: italic; color: var(--accent); margin: 8px 0 0; }
-.case-hero .note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: end; }
 .case-cover {
   margin: clamp(48px, 7vw, 96px) var(--gutter) 0; border-radius: var(--r); overflow: hidden; position: relative;
   aspect-ratio: 21 / 9; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9);
@@ -538,9 +516,7 @@ strong { font-weight: 600; }
   .prologue-note { grid-column: 1 / -1; max-width: 46ch; margin-top: 28px; }
   .case-hero, .case-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .case-hero > *, .case-section > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
-  .note { max-width: 520px; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-hero .note { margin-top: 20px; }
   .case-cover { aspect-ratio: 4 / 3; }
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-meta div:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -597,7 +573,7 @@ strong { font-weight: 600; }
   .kit { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity 0.3s ease; }
   :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .kit { opacity: 1; transition-duration: 0.3s; }
   .lid, :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .lid { scale: none; filter: none; transition: none; }
-  .note, .enter span, .work-title { transition: none; }
+  .enter span, .work-title { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
