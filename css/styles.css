@@ -463,6 +463,15 @@ strong { font-weight: 600; }
 .case-section > .label { grid-column: 1 / 4; color: var(--accent); padding-top: 8px; }
 .case-body { grid-column: 4 / 11; grid-row: 1 / span 2; max-width: 66ch; }
 
+/* Slides from the project's own deck, set wide so their small text stays
+   readable; each opens full size in a new tab. */
+.case-slide {
+  width: min(1180px, calc(100% - 2 * var(--gutter)));
+  margin: clamp(56px, 9vw, 110px) auto 0;
+}
+.case-slide a { display: block; border-radius: var(--r); overflow: hidden; cursor: zoom-in; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-slide img { width: 100%; height: auto; }
+
 /* A drawing beside each part of a case study, in the project's own color. It
    stays in view while a long section is read, and draws itself in like her
    handwriting when it reaches the screen (js/site.js measures each line). */
