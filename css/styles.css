@@ -446,6 +446,8 @@ strong { font-weight: 600; }
 .case-photo img { width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-photo figcaption { margin-top: 10px; font-size: 14px; font-style: italic; color: var(--muted); }
 .case-photo--wide { max-width: none; }
+.case-photo a { display: block; cursor: zoom-in; }
+.case-photo--wide + .case-photo--wide { margin-top: 34px; }
 /* a tall, narrow photo set beside the text it belongs to */
 .case-photo--side { float: right; width: 220px; margin: 4px 0 20px 32px; }
 .case-body .case-callout { clear: both; }
