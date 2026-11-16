@@ -75,8 +75,8 @@
   // together into her M and rest there. Starts once at least half of el is
   // on screen.
   const GATHER = [
-    { hold: 900 },            // M, i, L, A, apart
-    { to: 1, ms: 2600 },      // they come together into her M
+    { hold: 400 },            // M, i, L, A, apart
+    { to: 1, ms: 1600 },      // they come together into her M
   ];
   function gather(el, sign, { spread = 1, steps = GATHER } = {}) {
     if (reduce) { sign.set(1, { spread }); return; }
