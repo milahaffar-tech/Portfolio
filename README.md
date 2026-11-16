@@ -11,7 +11,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - **Her M, for everyone:** the homepage is just the opening, so every visitor sees it: her four handwritten letters, all in white, start apart and come together once into her M, then rest.
 - **Every project in one place:** the Work page shows all six together, each with its cover (a wash of the project's ink bleeds across it from wherever the pointer comes in, and the photo softens under it), what it is, a short description and its skills, so a visitor with two minutes can choose. Each opens its own page with the full story.
 - **Each project is its own world, unsaid:** no rooms, no doors. Each project has its own light, accent color, title typeface and faint texture. Its page carries them, and pointing at it on the Work page lends the page its light.
-- **Less text-heavy case studies:** a line drawing sits beside each part of a case study (the brief, what I did, the solution), in the project's color, and draws itself in like her handwriting.
+- **Less text-heavy case studies:** a line drawing sits beside each part of a case study (the brief, the process, the solution), in the project's color, and draws itself in like her handwriting.
 - **Kept:** covers that open like a box, cream and oxblood, her handwriting, a diary voice.
 
 ## Pages
@@ -20,7 +20,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - `work.html`: all six projects in one place.
 - `about.html`: "My story", set as a letter with her photo taped on, and signed.
 - `contact.html`: email and LinkedIn.
-- `work/*.html`: one page per project (brief, what I did, solution). Each takes its project's world and links to the projects on either side; the first and last link back to the Work page.
+- `work/*.html`: one page per project (brief, process, solution). Each takes its project's world and links to the projects on either side; the first and last link back to the Work page.
 
 ## Files
 
