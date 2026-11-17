@@ -229,11 +229,12 @@ strong { font-weight: 600; }
 .work-card:focus-visible { outline-offset: 10px; }
 .work-line { display: flex; gap: 12px; align-items: baseline; font-size: 11px; line-height: 1.5; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .work-num { flex: none; min-width: 2.4em; color: var(--accent); }
-.work-title { font-size: clamp(32px, 3vw, 48px); line-height: 1; margin-top: 6px; transition: color 0.3s; }
-.work-desc { margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.work-title {
+  font-size: clamp(32px, 3vw, 48px); line-height: 1.05; color: var(--ink);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); text-wrap: balance;
+}
 .work-card .pills { margin: 8px 0 22px; }
 .work-card .enter { align-self: flex-start; margin-top: auto; }
-.work-card:hover .work-title { color: var(--accent); }
 .work-card:hover .enter span, .work-card:focus-visible .enter span { translate: 6px 0; }
 
 /* Each project's own texture behind its case page's opening, faint and fading at the edges */
@@ -286,7 +287,8 @@ strong { font-weight: 600; }
    Hover, focus, or (on touch screens) reaching the upper part of the screen
    lets the ink bleed across from wherever the pointer came in (--x, --y, set
    in site.js), with a soft wet edge, while the photo sinks back and blurs
-   under it. The wash carries no text. */
+   under it. The wash carries the project's title, so the title only shows
+   while the cover is open. */
 @property --bleed { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .box {
   --x: 50%; --y: 100%;
@@ -296,6 +298,7 @@ strong { font-weight: 600; }
 }
 .kit {
   position: absolute; inset: 0; z-index: 1; border-radius: var(--r); overflow: hidden;
+  display: grid; place-items: center; padding: 24px; text-align: center;
   background:
     radial-gradient(110% 80% at 20% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
     color-mix(in srgb, color-mix(in srgb, var(--deep) 80%, #000) 55%, transparent);
@@ -592,7 +595,7 @@ strong { font-weight: 600; }
   .kit { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity 0.3s ease; }
   :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .kit { opacity: 1; transition-duration: 0.3s; }
   .lid, :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .lid { scale: none; filter: none; transition: none; }
-  .enter span, .work-title { transition: none; }
+  .enter span { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
