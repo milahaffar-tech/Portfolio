@@ -336,6 +336,12 @@ strong { font-weight: 600; }
     url("../assets/kintsu-cracks.svg") center / cover no-repeat,
     radial-gradient(90% 80% at 40% 30%, #4a403b, #231d1b 75%);
 }
+/* no words on it (Work page), so no darkened centre to set them on */
+.lid-art--plain {
+  background:
+    url("../assets/kintsu-cracks.svg") center / cover no-repeat,
+    radial-gradient(90% 80% at 40% 30%, #4a403b, #231d1b 75%);
+}
 .lid-art .label { color: #d9ae48; }
 .lid-art-title {
   font-family: 'Shippori Mincho', serif; font-weight: 500; color: #f4efe6;
