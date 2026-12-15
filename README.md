@@ -51,3 +51,5 @@ All copy is inline HTML. The opening note is in `index.html`; each project's car
 - The opening note and chapter titles are new copy written in Mila's voice from her own case studies and story. She should read them and change anything that doesn't sound like her.
 - Studio Kintsu still uses a drawn placeholder cover (`.lid-art`).
 - The LinkedIn link is still the generic `https://linkedin.com`.
+
+<!-- Publishing check, Dec 15 2026: confirms changes can still be pushed and deployed. Safe to remove. -->
