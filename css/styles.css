@@ -458,6 +458,13 @@ strong { font-weight: 600; }
 .case-body .case-questions li { font-size: 18px; line-height: 1.45; }
 .q-num { display: block; margin-bottom: 8px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.18em; color: var(--accent); }
 @media (max-width: 600px) { .case-questions { grid-template-columns: minmax(0, 1fr); } }
+/* three portrait cards in a row (personas), one under another on phones; each opens full size */
+.case-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 6px; }
+.case-trio a { display: block; cursor: zoom-in; }
+.case-trio img { width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+@media (max-width: 600px) { .case-trio { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+/* a list that picks up again after a picture */
+.case-photo + .case-list { margin-top: 40px; }
 /* parts set in the wide columns keep the text column's measure for their words */
 .case-wide .step > :is(p, .case-list) { max-width: 66ch; }
 
