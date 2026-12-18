@@ -9,7 +9,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - **Velvet:** golden hour after dark. Velvet, film grain, letters in colored ink. She chose it over the Notebook and Stone directions, so those are gone.
 - **Separate pages, not one long scroll:** the homepage is a single screen, the work has its own page, and each project has its own page.
 - **Her M, for everyone:** the homepage is just the opening, so every visitor sees it: her four handwritten letters, all in white, start apart and come together once into her M, then rest.
-- **Every project in one place:** the Work page shows all six together, each with its cover (a wash of the project's ink bleeds across it from wherever the pointer comes in, the photo softens under it, and the project's title appears in the wash), what it is, and its skills, so a visitor with two minutes can choose. Titles show only on the open cover; there are no descriptions. Each opens its own page with the full story.
+- **Every project in one place:** the Work page shows all six together, each with its cover (a wash of the project's ink bleeds across it from wherever the pointer comes in, the photo softens under it, and the project's title appears in the wash, in the same face for every project), its three skills, and a View link, so a visitor with two minutes can choose. Covers carry no words; titles show only on the open cover; there are no descriptions or taglines. Each opens its own page with the full story.
 - **Each project is its own world, unsaid:** no rooms, no doors. Each project has its own light, accent color, title typeface and faint texture. Its page carries them, and pointing at it on the Work page lends the page its light.
 - **Less text-heavy case studies:** a line drawing sits beside each part of a case study (the brief, what I did, the solution), in the project's color, and draws itself in like her handwriting.
 - **Kept:** covers that open like a box, cream and oxblood, her handwriting, a diary voice.
@@ -19,8 +19,8 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - `index.html`: the opening, one screen: her M comes together, a short note about her, and the way to the work.
 - `work.html`: all six projects in one place.
 - `about.html`: "My story", set as a letter with her photo taped on, and signed.
-- `contact.html`: email and LinkedIn.
-- `work/*.html`: one page per project (brief, what I did, solution). Each takes its project's world and links to the projects on either side; the first and last link back to the Work page.
+- There is no contact page; the nav is Home, Work and My story.
+- `work/*.html`: one page per project (brief, what I did, solution). Each takes its project's world and links to the projects on either side, by title only; the first and last link back to the Work page.
 
 ## Files
 
@@ -33,7 +33,7 @@ Motion respects `prefers-reduced-motion`: no grain or drifting, covers fade inst
 
 ## Type
 
-Google Fonts. Newsreader is the voice for all text. Each project's title has its own face, loaded only for the letters it uses: Bodoni Moda (Matter of Form), Marcellus (ReSET Studio), Fraunces (Cornell Food Hackathon 2025), DM Sans (IthaCard), Cormorant Garamond (Botanic Gardens), Shippori Mincho (Studio Kintsu).
+Google Fonts. Newsreader is the voice for all text. On the case pages, each project's title has its own face, loaded only for the letters it uses (the Work page sets every title in Newsreader): Bodoni Moda (Matter of Form), Marcellus (ReSET Studio), Fraunces (Cornell Food Hackathon 2025), DM Sans (IthaCard), Cormorant Garamond (Botanic Gardens), Shippori Mincho (Studio Kintsu).
 
 ## Preview locally
 
@@ -44,10 +44,9 @@ python3 -m http.server 8000
 
 ## Editing copy
 
-All copy is inline HTML. The opening note is in `index.html`; each project's card (palette, key lines, description, skills) is in `work.html`; each case study is its own file under `work/`.
+All copy is inline HTML. The opening note is in `index.html`; each project's card (cover, title, skills) is in `work.html`; each case study is its own file under `work/`.
 
 ## Notes
 
 - The opening note and chapter titles are new copy written in Mila's voice from her own case studies and story. She should read them and change anything that doesn't sound like her.
 - Studio Kintsu still uses a drawn placeholder cover (`.lid-art`).
-- The LinkedIn link is still the generic `https://linkedin.com`.
