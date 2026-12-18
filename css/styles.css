@@ -448,6 +448,26 @@ strong { font-weight: 600; }
   .case-photo--side { float: none; width: min(240px, 70%); margin: 22px 0 6px; }
   .case-photos { gap: 8px; }
 }
+/* a part of a case study that runs past the text column into the empty right-hand
+   columns, so its pictures can be larger; its own text keeps the column's measure */
+.case-section > .case-wide { grid-column: 4 / 13; grid-row: 3; margin-top: 44px; }
+.case-wide > p { max-width: 66ch; }
+/* a sentence beside the picture it describes, the sides alternating down the list */
+.case-pairs { display: grid; gap: clamp(40px, 5vw, 64px); margin-top: 36px; }
+.case-pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(22px, 3vw, 40px); align-items: center; }
+.case-pair > .case-photo { grid-column: 1; grid-row: 1; margin: 0; max-width: none; }
+.case-pair > p { grid-column: 2; grid-row: 1; margin: 0; }
+.case-pair:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.case-pair:nth-child(even) > .case-photo { grid-column: 2; }
+.case-pair:nth-child(even) > p { grid-column: 1; }
+/* a square picture sits a little smaller, so it stands no taller than its neighbours */
+.case-pair > .case-photo--square { width: 76%; justify-self: center; }
+@media (max-width: 600px) {
+  .case-pair, .case-pair:nth-child(even) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .case-pair > p, .case-pair:nth-child(even) > p { grid-column: 1; grid-row: 1; }
+  .case-pair > .case-photo, .case-pair:nth-child(even) > .case-photo { grid-column: 1; grid-row: 2; }
+  .case-pair > .case-photo--square { width: 100%; }
+}
 
 /* Slides from the project's own deck, set wide so their small text stays
    readable; each opens full size in a new tab. */
