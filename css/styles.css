@@ -439,19 +439,28 @@ strong { font-weight: 600; }
 .case-pairs { display: grid; gap: clamp(40px, 5vw, 64px); margin-top: 36px; }
 .case-pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(22px, 3vw, 40px); align-items: center; }
 .case-pair > .case-photo { grid-column: 1; grid-row: 1; margin: 0; max-width: none; }
-.case-pair > p { grid-column: 2; grid-row: 1; margin: 0; }
+.case-pair > :is(p, .case-pair-text) { grid-column: 2; grid-row: 1; margin: 0; }
 .case-pair:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .case-pair:nth-child(even) > .case-photo { grid-column: 2; }
-.case-pair:nth-child(even) > p { grid-column: 1; }
+.case-pair:nth-child(even) > :is(p, .case-pair-text) { grid-column: 1; }
 /* a closing note after the pictures */
 .case-pairs + .case-aside { margin-top: clamp(40px, 5vw, 64px); }
 /* a square picture sits a little smaller, so it stands no taller than its neighbours */
 .case-pair > .case-photo--square { width: 76%; justify-self: center; }
+/* a tall picture sits narrower still */
+.case-pair > .case-photo--tall { width: 58%; justify-self: center; }
+/* two pictures for one sentence, one above the other */
+.case-photo--stack { display: grid; gap: 14px; }
+/* more than one paragraph, or a paragraph and its list, beside one picture */
+.case-pair-text > :first-child { margin-top: 0; }
+.case-pair-text > :last-child { margin-bottom: 0; }
+.case-wide > .case-pairs:first-child { margin-top: 0; }
 @media (max-width: 600px) {
   .case-pair, .case-pair:nth-child(even) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
-  .case-pair > p, .case-pair:nth-child(even) > p { grid-column: 1; grid-row: 1; }
+  .case-pair > :is(p, .case-pair-text), .case-pair:nth-child(even) > :is(p, .case-pair-text) { grid-column: 1; grid-row: 1; }
   .case-pair > .case-photo, .case-pair:nth-child(even) > .case-photo { grid-column: 1; grid-row: 2; }
   .case-pair > .case-photo--square { width: 100%; }
+  .case-pair > .case-photo--tall { width: 78%; justify-self: start; }
 }
 
 /* the questions that opened a project's research, numbered, two to a row */
