@@ -127,7 +127,7 @@ strong { font-weight: 600; }
 }
 .skip:focus { top: 14px; }
 
-.label, .brand, .work-line, .letter h2, .case-meta dt, .step-num { font-family: var(--font-label); }
+.label, .brand, .letter h2, .case-meta dt, .step-num { font-family: var(--font-label); }
 .label {
   font-size: 12px; line-height: 1.4; letter-spacing: 0.22em; text-transform: uppercase;
   font-weight: 500; color: var(--muted); margin: 0;
@@ -227,9 +227,9 @@ strong { font-weight: 600; }
 .work-card { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--ink); }
 .work-card .box { margin-bottom: 18px; }
 .work-card:focus-visible { outline-offset: 10px; }
-.work-line { display: flex; gap: 12px; align-items: baseline; font-size: 11px; line-height: 1.5; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-.work-num { flex: none; min-width: 2.4em; color: var(--accent); }
+/* every title on the Work page in the same face, the site's own voice */
 .work-title {
+  font-family: var(--font-voice); font-weight: 400; letter-spacing: -0.01em; font-variation-settings: normal;
   font-size: clamp(32px, 3vw, 48px); line-height: 1.05; color: var(--ink);
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); text-wrap: balance;
 }
@@ -336,6 +336,12 @@ strong { font-weight: 600; }
     url("../assets/kintsu-cracks.svg") center / cover no-repeat,
     radial-gradient(90% 80% at 40% 30%, #4a403b, #231d1b 75%);
 }
+/* no words on it (Work page), so no darkened centre to set them on */
+.lid-art--plain {
+  background:
+    url("../assets/kintsu-cracks.svg") center / cover no-repeat,
+    radial-gradient(90% 80% at 40% 30%, #4a403b, #231d1b 75%);
+}
 .lid-art .label { color: #d9ae48; }
 .lid-art-title {
   font-family: 'Shippori Mincho', serif; font-weight: 500; color: #f4efe6;
@@ -351,21 +357,13 @@ strong { font-weight: 600; }
 .enter span { transition: translate 0.5s var(--ease-out); color: var(--accent); }
 .enter:hover span { translate: 6px 0; }
 
-.ps-email {
-  display: inline-block; margin: 22px 0 18px;
-  font-size: clamp(28px, 3.6vw, 52px); font-style: italic; font-weight: 300; letter-spacing: -0.015em; line-height: 1.1;
-  color: var(--ink); text-decoration: none;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; padding-bottom: 6px;
-  transition: background-size 0.6s var(--ease-out);
-}
-.ps-email:hover { background-size: 0 1px; background-position: 100% 100%; }
 .ps-links { display: flex; justify-content: center; gap: 28px; font-size: 16px; }
 .ps-links a { color: var(--muted); text-decoration: none; font-style: italic; }
 .ps-links a:hover { color: var(--ink); }
 
 /* — footer — */
 .footer {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: flex-end; gap: 16px; flex-wrap: wrap;
   padding: 28px var(--gutter) 32px; border-top: 1px solid var(--hair);
   font-size: 14px; color: var(--muted);
 }
@@ -401,16 +399,6 @@ strong { font-weight: 600; }
 .letter-sign + .label { margin-top: 2px; }
 .letter-after { width: min(780px, 100%); display: grid; gap: 22px; justify-items: start; }
 .letter-after .pills li { font-size: 14px; }
-
-/* — contact — */
-.contact-page {
-  min-height: 100svh; padding: 140px var(--gutter) 96px;
-  display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px;
-}
-.contact-title { font-size: clamp(56px, 9vw, 140px); font-weight: 300; letter-spacing: -0.035em; line-height: 0.95; margin: 18px 0 22px; }
-.contact-title em { color: var(--accent); }
-.contact-lead { max-width: 40ch; font-size: clamp(18px, 1.8vw, 21px); color: var(--muted); }
-.contact-page .mila { width: min(220px, 50vw); margin: 36px auto 0; }
 
 /* — case studies — */
 .case-hero {
@@ -521,7 +509,6 @@ strong { font-weight: 600; }
 }
 .case-foot a + a { border-left: 1px solid var(--hair); padding-left: var(--col-gap); text-align: right; justify-items: end; }
 .case-foot .label { color: var(--muted); }
-.case-foot-chapter { font-style: italic; font-weight: 300; font-size: clamp(20px, 2vw, 26px); color: var(--muted); }
 .case-foot-title { font-size: clamp(40px, 5vw, 76px); line-height: 0.95; color: var(--ink); transition: color 0.3s; }
 .case-foot a:hover .case-foot-title { color: var(--accent); }
 
