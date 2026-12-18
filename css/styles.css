@@ -460,6 +460,8 @@ strong { font-weight: 600; }
 .case-pair:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .case-pair:nth-child(even) > .case-photo { grid-column: 2; }
 .case-pair:nth-child(even) > p { grid-column: 1; }
+/* a closing note after the pictures */
+.case-pairs + .case-aside { margin-top: clamp(40px, 5vw, 64px); }
 /* a square picture sits a little smaller, so it stands no taller than its neighbours */
 .case-pair > .case-photo--square { width: 76%; justify-self: center; }
 @media (max-width: 600px) {
