@@ -429,7 +429,12 @@ strong { font-weight: 600; }
 /* a part of a case study that runs past the text column into the empty right-hand
    columns, so its pictures can be larger; its own text keeps the column's measure */
 .case-section > .case-wide { grid-column: 4 / 13; grid-row: 3; margin-top: 44px; }
-.case-wide > p { max-width: 66ch; }
+.case-wide > :is(p, .case-list) { max-width: 66ch; }
+/* a text column that also holds wide pictures: they run into the empty right-hand
+   columns while its words keep the column's measure */
+.case-body--wide { grid-column: 4 / 13; max-width: none; }
+.case-body--wide > :is(p, .case-list) { max-width: 66ch; }
+.case-photo + p { margin-top: 40px; }
 /* a sentence beside the picture it describes, the sides alternating down the list */
 .case-pairs { display: grid; gap: clamp(40px, 5vw, 64px); margin-top: 36px; }
 .case-pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(22px, 3vw, 40px); align-items: center; }
