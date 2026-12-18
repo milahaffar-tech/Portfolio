@@ -471,6 +471,18 @@ strong { font-weight: 600; }
   .case-pair > .case-photo--square { width: 100%; }
 }
 
+/* the questions that opened a project's research, numbered, two to a row */
+.case-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 28px; }
+.case-questions li {
+  padding: 18px 20px 20px; border: 1px solid var(--hair-strong); border-radius: var(--r);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.case-body .case-questions li { font-size: 18px; line-height: 1.45; }
+.q-num { display: block; margin-bottom: 8px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.18em; color: var(--accent); }
+@media (max-width: 600px) { .case-questions { grid-template-columns: minmax(0, 1fr); } }
+/* parts set in the wide columns keep the text column's measure for their words */
+.case-wide .step > :is(p, .case-list) { max-width: 66ch; }
+
 /* Slides from the project's own deck, set wide so their small text stays
    readable; each opens full size in a new tab. */
 .case-slide {
