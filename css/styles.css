@@ -339,12 +339,13 @@ strong { font-weight: 600; }
 
 /* — footer — */
 .footer {
-  display: flex; justify-content: flex-end; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 28px var(--gutter) 32px; border-top: 1px solid var(--hair);
   font-size: 14px; color: var(--muted);
 }
 .footer a { color: var(--muted); text-decoration: none; font-style: italic; }
 .footer a:hover { color: var(--ink); }
+.footer-contact { display: flex; gap: 20px; flex-wrap: wrap; }
 
 /* — about: a letter on the table — */
 .letter-wrap { padding: 140px var(--gutter) 96px; display: grid; justify-items: center; gap: 56px; }
