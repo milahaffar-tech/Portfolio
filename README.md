@@ -19,7 +19,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - `index.html`: the opening, one screen: her M comes together, a short note about her, and the way to the work.
 - `work.html`: all six projects in one place.
 - `about.html`: "My story", set as a letter with her photo taped on, and signed.
-- There is no contact page; the nav is Home, Work and My story.
+- There is no contact page; the nav is Home, Work and My story. Every page's footer links to her Cornell email and LinkedIn.
 - `work/*.html`: one page per project (brief, process, solution). Each takes its project's world and links to the projects on either side, by title only; the first and last link back to the Work page.
 
 ## Files
