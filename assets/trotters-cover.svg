@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#1e232b"/>
+  <g fill="none" stroke="#f0b27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- a conversation: a question, and an answer being typed -->
+    <path d="M300 300h220v110H360l-40 34v-34h-20z"/>
+    <path d="M560 330h300v124h-60v34l-40-34H560z"/>
+    <circle cx="660" cy="392" r="7" fill="#f0b27a" stroke="none"/>
+    <circle cx="710" cy="392" r="7" fill="#f0b27a" stroke="none"/>
+    <circle cx="760" cy="392" r="7" fill="#f0b27a" stroke="none"/>
+    <path d="M340 345h140M340 372h90"/>
+    <!-- the trip it plans: a dotted route to a pin -->
+    <path d="M330 620c90-60 170 40 260-10s160-80 270-30" stroke-dasharray="1 18"/>
+    <circle cx="318" cy="626" r="12"/>
+    <path d="M900 640c-30-34-46-58-46-80a46 46 0 0 1 92 0c0 22-16 46-46 80z"/>
+    <circle cx="900" cy="560" r="15"/>
+  </g>
+</svg>

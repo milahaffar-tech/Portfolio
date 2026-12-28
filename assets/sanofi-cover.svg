@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#22212a"/>
+  <g fill="none" stroke="#b9addf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- a workplace in plan: rooms, a door, desks -->
+    <path d="M290 280h440v340H290z"/>
+    <path d="M520 280v130M520 470v150"/>
+    <path d="M520 470a60 60 0 0 1 60-60"/>
+    <path d="M330 320h140v60H330zM330 440h140v60H330zM600 330h90v190h-90z"/>
+    <circle cx="400" cy="560" r="22"/>
+    <!-- the proof of concept, checked against what was asked -->
+    <path d="M790 300h150v320H790z"/>
+    <path d="M835 286h60v28h-60z"/>
+    <path d="M815 380l14 14 26-28M875 382h45"/>
+    <path d="M815 460l14 14 26-28M875 462h45"/>
+    <path d="M815 540h40M875 542h45"/>
+  </g>
+</svg>
