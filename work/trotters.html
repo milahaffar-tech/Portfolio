@@ -63,6 +63,13 @@
     </div>
   </section>
 
+  <section class="case-section" aria-label="Technical development">
+    <p class="label" data-reveal>Technical development</p>
+    <div class="case-body case-body--wide" data-reveal style="--d: 120ms">
+<div class="pills case-credit"><span>Group project</span></div><p>Our team first used Qwen through Ollama to minimize inference costs. Itineraries took a long time to generate, so we explored other models and planning workflows.</p><p>We moved to GPT-5.4 mini through the OpenAI API. The LLM interprets preferences and evaluates recommendations, while Python handles scheduling and cost calculations and Tavily provides web search.</p><p>In two individual Rome itinerary trials, generation time decreased from 212 seconds to 27 seconds. However, repeated venue recommendations showed that the workflow needed further refinement.</p><figure class="case-bars" data-reveal><ul><li class="bar-before"><span class="bar-name">Qwen / Ollama</span><span class="bar-value">212 seconds</span><span class="bar" style="--w: 100.0%" aria-hidden="true"></span></li><li class="bar-after"><span class="bar-name">GPT-5.4 mini workflow</span><span class="bar-value">27 seconds</span><span class="bar" style="--w: 12.7%" aria-hidden="true"></span></li></ul><p class="bar-stat"><span>87%</span> shorter generation time</p><figcaption>Times are from individual trials and do not represent an average performance benchmark.</figcaption></figure><dl class="case-specs"><div><dt>Technical stack</dt><dd>GPT-5.4 mini · OpenAI API · Python · Tavily</dd></div><div><dt>Development tools</dt><dd>OpenAI Codex · Claude · GitHub</dd></div></dl>
+    </div>
+  </section>
+
   <section class="case-section" aria-label="The initial solution">
     <p class="label" data-reveal>The initial solution</p>
     <div class="case-body case-body--wide" data-reveal style="--d: 120ms">
