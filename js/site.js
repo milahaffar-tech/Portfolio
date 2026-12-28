@@ -1,9 +1,8 @@
 // Shared by every page. Pieces fade in as they reach the screen.
 //
-// On the Work page each project keeps its own light: pointing at a card
-// lends the page that project's colors for a moment, and its cover's palette
-// bleeds across it like ink (on touch screens, as it passes). Nothing names
-// it; the color just changes. On case pages, the drawing beside each section
+// Wherever project cards appear (the Work page and the homepage's featured
+// work), each project keeps its own light: pointing at a card lends the page
+// that project's colors for a moment. Nothing names it; the color just changes. On case pages, the drawing beside each section
 // draws itself in. On the homepage, Mila's four handwritten letters start
 // apart and come together into her M as soon as the page opens.
 (() => {
@@ -31,29 +30,6 @@
     item.addEventListener('focusin', on);
     item.addEventListener('focusout', off);
   });
-
-  // — the ink on each cover bleeds in from wherever the pointer comes in, and
-  // draws back toward wherever it leaves —
-  document.querySelectorAll('.work-card').forEach((card) => {
-    const box = card.querySelector('.box');
-    if (!box) return;
-    const from = (e) => {
-      const r = box.getBoundingClientRect();
-      box.style.setProperty('--x', `${(clamp01((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-      box.style.setProperty('--y', `${(clamp01((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-    };
-    card.addEventListener('pointerenter', from);
-    card.addEventListener('pointerleave', from);
-  });
-
-  // — touch screens have no hover, so a cover's ink spreads as it passes the
-  // upper part of the screen (seen as the photo first, then the palette) —
-  if (window.matchMedia('(hover: none)').matches) {
-    const lids = new IntersectionObserver((entries) => {
-      for (const e of entries) e.target.classList.toggle('is-open', e.isIntersecting);
-    }, { rootMargin: '-12% 0px -60% 0px' });
-    document.querySelectorAll('.box').forEach((b) => lids.observe(b));
-  }
 
   // — the drawings on case pages draw themselves in when they reach the screen —
   if (!reduce) {
