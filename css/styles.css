@@ -448,18 +448,46 @@ strong { font-weight: 600; }
   .case-gallery figcaption { margin-top: 10px; font-size: 14px; }
   .case-gallery strong { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
 }
-/* a wide table shown as a picture; phones get the same table as text, since the
-   picture would be too small to read */
-.case-scope table, .case-body .case-scope .scope-why { display: none; }
+/* who a product is for: each group with its need, all three joined to one vision */
+.case-audience { --lav: #b3a8d6; margin: 36px 0 0; }
+.case-audience ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
+.case-audience li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; padding: 24px; border: 1px solid var(--hair-strong); }
+.case-body .case-audience p { margin: 0; }
+.case-body .case-audience .aud-name { font-size: 24px; line-height: 1.25; font-style: italic; font-weight: 300; }
+.case-body .case-audience .aud-who { margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.case-body .case-audience .aud-key { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.4; color: var(--lav); }
+.case-body .case-audience .aud-need { margin-top: 4px; font-size: 17px; line-height: 1.5; }
+/* the lines that bring the three groups together */
+.aud-join { position: relative; height: 44px; background: linear-gradient(var(--muted), var(--muted)) 50% 0 / 1px 100% no-repeat; }
+.aud-join::before { content: ""; position: absolute; left: 16.5%; right: 16.5%; top: 0; height: 22px; border: 1px solid var(--muted); border-top: 0; }
+.case-body .case-audience .aud-vision { padding: 20px 24px; background: rgb(179 168 214 / 0.14); border: 1px solid rgb(179 168 214 / 0.55); text-align: center; font-size: 19px; line-height: 1.5; }
+.aud-vision span { display: block; font-size: 15px; color: var(--lav); }
+@media (max-width: 760px) {
+  .case-audience ul { grid-template-columns: minmax(0, 1fr); }
+  .case-audience li { display: block; padding: 18px 16px; }
+  .case-body .case-audience .aud-key { margin-top: 14px; padding-top: 12px; }
+  .aud-join { height: 28px; }
+  .aud-join::before { display: none; }
+  .case-body .case-audience .aud-vision { padding: 18px 16px; }
+}
+/* what was planned beside what was built first, row by row */
+.case-scope { margin: 36px 0 0; }
+.case-scope table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; }
+.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
+.case-scope th:first-child { width: 20%; padding-left: 0; }
+.case-scope td, .case-scope thead th:not(:first-child) { width: 40%; }
+.case-scope tbody th { font-size: 19px; font-style: italic; }
+.case-scope thead th { font-size: 15px; color: var(--muted); }
+.case-scope td:nth-child(2) { color: var(--muted); }
+.case-scope tr > :last-child { background: rgb(179 168 214 / 0.14); }
+.case-scope thead th:last-child { color: #b3a8d6; border-top: 2px solid #b3a8d6; }
+.case-scope figcaption { margin-top: 14px; font-size: 16px; font-style: italic; color: var(--muted); }
 @media (max-width: 600px) {
-  .case-scope a { display: none; }
-  .case-scope table { display: table; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
-  .case-scope th, .case-scope td { padding: 12px 8px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
-  .case-scope th:first-child { width: 25%; padding-left: 0; }
-  .case-scope tbody th { font-weight: 500; }
-  .case-scope thead th { color: var(--muted); }
-  .case-scope tr > :last-child { background: rgb(179 168 214 / 0.14); }
-  .case-body .case-scope .scope-why { display: block; margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .case-scope table { font-size: 15px; line-height: 1.4; }
+  .case-scope th, .case-scope td { padding: 12px 8px; }
+  .case-scope th:first-child { width: 25%; }
+  .case-scope td, .case-scope thead th:not(:first-child) { width: auto; }
+  .case-scope tbody th { font-size: 16px; }
 }
 /* two measurements as horizontal bars, with the difference beside them */
 .case-bars { --bar: #b3a8d6; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px clamp(28px, 4vw, 56px); align-items: center; margin: 36px 0 0; }
