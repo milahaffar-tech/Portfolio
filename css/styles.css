@@ -526,6 +526,9 @@ strong { font-weight: 600; }
   position: sticky; top: 120px;
   width: min(100%, 220px); margin: 32px 0 0; color: var(--accent);
 }
+/* a smaller drawing, its lines thickened so they stay clear at this size */
+.case-illo.case-illo--small { width: 92px; margin-top: 20px; }
+.case-illo--small svg { stroke-width: 4; }
 .case-illo svg { display: block; width: 100%; height: auto; overflow: visible; }
 .case-illo .soft { fill: currentColor; fill-opacity: 0.14; }
 .case-illo .fill { fill: currentColor; stroke: none; }
@@ -593,6 +596,7 @@ strong { font-weight: 600; }
   .case-meta div:nth-child(n + 3) { border-top: 1px solid var(--hair); }
   .case-section > .label { margin-bottom: 16px; }
   .case-illo { position: static; width: 150px; margin: 0 0 24px; }
+  .case-illo.case-illo--small { width: 72px; margin: 0 0 20px; }
 }
 @media (max-width: 600px) {
   body { font-size: 18px; }
