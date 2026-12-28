@@ -11,8 +11,6 @@
 @property --ground { syntax: '<color>'; inherits: true; initial-value: #241916; }
 @property --deep { syntax: '<color>'; inherits: true; initial-value: #150e0c; }
 @property --accent { syntax: '<color>'; inherits: true; initial-value: #c9a978; }
-@property --glow { syntax: '<color>'; inherits: true; initial-value: rgb(226 180 118 / 0.22); }
-@property --tint { syntax: '<color>'; inherits: true; initial-value: #5e2a30; }
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #f0e8dd; }
 @property --muted { syntax: '<color>'; inherits: true; initial-value: #b9ab9b; }
 
@@ -41,50 +39,49 @@
 
   --gutter: clamp(20px, 4vw, 56px);
   --col-gap: clamp(16px, 2.4vw, 36px);
-  --r: 14px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-light: cubic-bezier(0.4, 0, 0.2, 1);
 
   transition: --ground 1.6s var(--ease-light), --deep 1.6s var(--ease-light), --accent 1.2s var(--ease-light),
-    --glow 1.6s var(--ease-light), --tint 1.6s var(--ease-light), --ink 1.6s var(--ease-light), --muted 1.6s var(--ease-light);
+    --ink 1.6s var(--ease-light), --muted 1.6s var(--ease-light);
 }
 :root.is-switching { transition-duration: 0.8s; }
 
 :root, [data-world="home"] {
-  --ground: #241916; --deep: #150e0c; --accent: #c9a978; --glow: rgb(226 180 118 / 0.22); --tint: #5e2a30;
+  --ground: #241916; --deep: #150e0c; --accent: #c9a978;
 }
 /* MOF: Aegean stone, a family's textiles */
 [data-world="mof"] {
-  --ground: #1d2730; --deep: #10171d; --accent: #d9c7a7; --glow: rgb(217 199 167 / 0.18); --tint: #5b6f86;
+  --ground: #1d2730; --deep: #10171d; --accent: #d9c7a7;
   --title: 'Bodoni Moda', 'Didot', serif; --title-weight: 400; --title-tracking: 0.04em;
 }
 /* ReSET Studio: slate, walnut, water */
 [data-world="reset"] {
-  --ground: #232a2d; --deep: #15191b; --accent: #a9b7a8; --glow: rgb(220 213 200 / 0.14); --tint: #7e8fa3;
+  --ground: #232a2d; --deep: #15191b; --accent: #a9b7a8;
   --title: 'Marcellus', 'Trajan Pro', serif; --title-weight: 400; --title-tracking: 0.02em;
   --title-size: clamp(48px, 5.6vw, 92px);
 }
 /* YOCA: strawberry, matcha, chocolate, peach */
 [data-world="yoca"] {
-  --ground: #2d1c17; --deep: #1c110d; --accent: #f0a85e; --glow: rgb(230 163 169 / 0.18); --tint: #9fb57f;
+  --ground: #2d1c17; --deep: #1c110d; --accent: #f0a85e;
   --title: 'Fraunces', 'Cooper', serif; --title-weight: 700; --title-tracking: -0.01em;
   --title-features: 'SOFT' 100, 'WONK' 1;
 }
 /* IthaCard: Commons brick, TCAT teal, amber */
 [data-world="ithacard"] {
-  --ground: #252220; --deep: #171513; --accent: #e3a53c; --glow: rgb(47 138 133 / 0.22); --tint: #2f8a85;
+  --ground: #252220; --deep: #171513; --accent: #e3a53c;
   --title: 'DM Sans', 'Helvetica Neue', sans-serif; --title-weight: 600; --title-tracking: -0.045em;
 }
 /* Cornell Botanic Gardens: moss, leaf, late sun */
 [data-world="botanic"] {
-  --ground: #1d251b; --deep: #11170f; --accent: #c99a58; --glow: rgb(127 154 106 / 0.2); --tint: #7f9a6a;
+  --ground: #1d251b; --deep: #11170f; --accent: #c99a58;
   --title: 'Cormorant Garamond', 'Garamond', serif; --title-weight: 500; --title-tracking: -0.01em;
   --title-size: clamp(48px, 5.8vw, 96px);
 }
 /* Studio Kintsu: fired clay, gold in the cracks */
 [data-world="kintsu"] {
-  --ground: #25201e; --deep: #171312; --accent: #d9ae48; --glow: rgb(212 168 60 / 0.17); --tint: #b07a5a;
+  --ground: #25201e; --deep: #171312; --accent: #d9ae48;
   --title: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --title-weight: 500; --title-tracking: 0.01em;
   --title-size: clamp(48px, 5.8vw, 96px);
 }
@@ -112,7 +109,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 em { font-style: italic; }
 strong { font-weight: 600; }
 :focus { outline: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
 
 .visually-hidden {
@@ -121,7 +118,7 @@ strong { font-weight: 600; }
 }
 .skip {
   position: absolute; left: var(--gutter); top: -60px; z-index: 100;
-  background: var(--cream); color: var(--paper-ink); padding: 10px 16px; border-radius: 999px;
+  background: var(--cream); color: var(--paper-ink); padding: 10px 16px;
   font-size: 15px; text-decoration: none;
 }
 .skip:focus { top: 14px; }
@@ -136,26 +133,11 @@ strong { font-weight: 600; }
   font-variation-settings: var(--title-features); font-optical-sizing: auto;
 }
 
-/* — the light: ground, golden window light, velvet edges, film grain — */
+/* — the ground: one flat color per project, under a fine film grain — */
 .atmosphere {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--ground);
 }
-.atmosphere::before {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(70% 60% at 6% -12%, var(--glow), transparent 70%),
-    radial-gradient(55% 45% at 104% 112%, color-mix(in srgb, var(--tint) 34%, transparent), transparent 70%),
-    radial-gradient(140% 100% at 50% 40%, transparent 52%, var(--deep) 100%);
-}
-.atmosphere::after {
-  /* a soft shaft of window light, like the shadows on her covers */
-  content: ""; position: absolute; top: -40%; left: -25%; width: 85%; height: 180%;
-  background: linear-gradient(100deg, transparent 36%, color-mix(in srgb, var(--glow) 75%, transparent) 49%, transparent 61%);
-  transform: rotate(-10deg); filter: blur(28px); opacity: 0.5;
-  animation: breathe 16s ease-in-out infinite alternate;
-}
-@keyframes breathe { from { opacity: 0.32; translate: -2% 0; } to { opacity: 0.62; translate: 3% 0; } }
 
 .grain {
   position: fixed; inset: -120px; z-index: 80; pointer-events: none;
@@ -261,28 +243,11 @@ strong { font-weight: 600; }
 [data-world="reset"] .case-hero::before {
   background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 8%, transparent) 0 1px, transparent 1px 26px);
 }
-/* strawberry and matcha, soft */
-[data-world="yoca"] .case-hero::before {
-  background:
-    radial-gradient(28% 24% at 84% 22%, rgb(230 163 169 / 0.16), transparent 70%),
-    radial-gradient(24% 22% at 12% 78%, rgb(159 181 127 / 0.13), transparent 70%),
-    radial-gradient(18% 16% at 60% 92%, rgb(240 168 94 / 0.12), transparent 70%);
-  -webkit-mask-image: none; mask-image: none;
-}
 /* a street grid */
 [data-world="ithacard"] .case-hero::before {
   background:
     linear-gradient(rgb(47 138 133 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgb(47 138 133 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px;
-}
-/* light through leaves */
-[data-world="botanic"] .case-hero::before {
-  background:
-    radial-gradient(9% 7% at 22% 30%, rgb(201 154 88 / 0.13), transparent 70%),
-    radial-gradient(7% 6% at 34% 58%, rgb(127 154 106 / 0.16), transparent 70%),
-    radial-gradient(11% 8% at 12% 70%, rgb(201 154 88 / 0.1), transparent 70%),
-    radial-gradient(6% 5% at 40% 18%, rgb(127 154 106 / 0.14), transparent 70%),
-    radial-gradient(8% 7% at 26% 88%, rgb(127 154 106 / 0.12), transparent 70%);
 }
 /* gold in the cracks */
 [data-world="kintsu"] .case-hero::before {
@@ -293,21 +258,21 @@ strong { font-weight: 600; }
 /* The cover is a print; pointing at it lets it lean in a little. */
 .box {
   position: relative; display: block; aspect-ratio: 4 / 3; isolation: isolate;
-  border-radius: var(--r); overflow: hidden;
+  overflow: hidden;
   box-shadow: 0 50px 90px -50px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pills li, .pills span { border: 1px solid var(--hair-strong); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
 
 .lid {
-  position: absolute; inset: 0; border-radius: var(--r); overflow: hidden;
+  position: absolute; inset: 0; overflow: hidden;
   background: var(--deep);
   transition: scale 0.9s var(--ease-out);
 }
 .lid img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .lid::after {
   /* ceramic glaze: a soft highlight across the top */
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(165deg, rgb(255 255 255 / 0.13), transparent 38%), linear-gradient(to top, rgb(0 0 0 / 0.18), transparent 40%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
@@ -341,7 +306,6 @@ strong { font-weight: 600; }
   width: min(780px, 100%);
   background: var(--paper); color: var(--paper-ink);
   padding: clamp(32px, 7vw, 88px) clamp(26px, 7vw, 92px) clamp(32px, 6vw, 72px);
-  border-radius: 4px;
   box-shadow: 0 60px 90px -50px rgb(0 0 0 / 0.85), 0 1px 0 rgb(255 255 255 / 0.5) inset;
 }
 .letter .label { color: var(--oxblood); }
@@ -375,7 +339,7 @@ strong { font-weight: 600; }
 .case-title { grid-column: 1 / 9; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
 .case-cover {
-  margin: clamp(48px, 7vw, 96px) var(--gutter) 0; border-radius: var(--r); overflow: hidden; position: relative;
+  margin: clamp(48px, 7vw, 96px) var(--gutter) 0; overflow: hidden; position: relative;
   aspect-ratio: 21 / 9; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9);
 }
 .case-cover img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
@@ -399,7 +363,7 @@ strong { font-weight: 600; }
 
 /* A photo inside a case study's text, with a short caption */
 .case-photo { margin: 26px 0 6px; max-width: 420px; }
-.case-photo img { width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-photo img { width: 100%; height: auto; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-photo figcaption { margin-top: 10px; font-size: 14px; font-style: italic; color: var(--muted); }
 .case-photo--wide { max-width: none; }
 .case-photo a { display: block; cursor: zoom-in; }
@@ -409,7 +373,7 @@ strong { font-weight: 600; }
 .case-body .case-callout { clear: both; }
 /* two photos side by side, sharing one caption */
 .case-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 6px; }
-.case-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-photos figcaption { grid-column: 1 / -1; margin-top: 2px; font-size: 14px; font-style: italic; color: var(--muted); }
 @media (max-width: 600px) {
   .case-photo--side { float: none; width: min(240px, 70%); margin: 22px 0 6px; }
@@ -455,7 +419,7 @@ strong { font-weight: 600; }
 /* the questions that opened a project's research, numbered, two to a row */
 .case-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 28px; }
 .case-questions li {
-  padding: 18px 20px 20px; border: 1px solid var(--hair-strong); border-radius: var(--r);
+  padding: 18px 20px 20px; border: 1px solid var(--hair-strong);
   background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .case-body .case-questions li { font-size: 18px; line-height: 1.45; }
@@ -464,7 +428,7 @@ strong { font-weight: 600; }
 /* three portrait cards in a row (personas), one under another on phones; each opens full size */
 .case-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 6px; }
 .case-trio a { display: block; cursor: zoom-in; }
-.case-trio img { width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-trio img { width: 100%; height: auto; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 @media (max-width: 600px) { .case-trio { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 /* a list that picks up again after a picture */
 .case-photo + .case-list { margin-top: 40px; }
@@ -477,7 +441,7 @@ strong { font-weight: 600; }
   width: min(1180px, calc(100% - 2 * var(--gutter)));
   margin: clamp(56px, 9vw, 110px) auto 0;
 }
-.case-slide a { display: block; border-radius: var(--r); overflow: hidden; cursor: zoom-in; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-slide a { display: block; overflow: hidden; cursor: zoom-in; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-slide img { width: 100%; height: auto; }
 /* a slide that is the picture for the step just above it sits closer to that step */
 .case-slide--tight { margin-top: 32px; }
@@ -491,13 +455,12 @@ strong { font-weight: 600; }
   width: min(100%, 220px); margin: 32px 0 0; color: var(--accent);
 }
 .case-illo svg { display: block; width: 100%; height: auto; overflow: visible; }
-.case-illo .wash { fill: currentColor; stroke: none; opacity: 0.09; }
 .case-illo .soft { fill: currentColor; fill-opacity: 0.14; }
 .case-illo .fill { fill: currentColor; stroke: none; }
 .case-illo .dots { stroke-dasharray: 1 7; }
 .case-illo .ink { transition: stroke-dashoffset 1.8s var(--ease-out), fill-opacity 1s ease 0.9s; }
-.case-illo :is(.wash, .fill, .dots) { transition: opacity 1s ease 0.9s; }
-.case-illo.is-drawing:not(.is-in) :is(.wash, .fill, .dots) { opacity: 0; }
+.case-illo :is(.fill, .dots) { transition: opacity 1s ease 0.9s; }
+.case-illo.is-drawing:not(.is-in) :is(.fill, .dots) { opacity: 0; }
 .case-illo.is-drawing:not(.is-in) .soft { fill-opacity: 0; }
 .case-illo.is-in .ink { stroke-dashoffset: 0 !important; }
 .case-body p, .case-body li { font-size: 19px; line-height: 1.7; }
@@ -590,7 +553,7 @@ strong { font-weight: 600; }
 /* — less motion — */
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
-  .grain, .atmosphere::after { animation: none; }
+  .grain { animation: none; }
   .js [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
   .enter span { transition: none; }
