@@ -624,6 +624,27 @@ strong { font-weight: 600; }
 }
 .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
 
+/* links from the project overview straight to a part of the page */
+.case-jump { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 14px var(--gutter) 0; }
+.case-jump a { padding: 6px 0; font-size: 16px; font-style: italic; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.case-jump a::after { content: "↓"; margin-left: 8px; font-style: normal; color: var(--accent); }
+.case-jump a:is(:hover, :focus-visible) { color: var(--ink); }
+/* keep a linked section's title clear of the top bar */
+.case-section[id] { scroll-margin-top: 10px; }
+@media (max-width: 960px) { .case-section[id] { scroll-margin-top: 48px; } }
+/* a long case study with less space between its parts */
+.case--tight .case-hero { padding-top: 124px; }
+.case--tight .case-cover { margin-top: clamp(36px, 4.5vw, 64px); }
+.case--tight .case-section { padding-top: clamp(44px, 5.4vw, 78px); }
+.case--tight .step { margin-bottom: 30px; padding-top: 24px; }
+.case--tight .step:last-child { margin-bottom: 0; }
+.case--tight .case-photo + .step { margin-top: 32px; }
+.case--tight .case-pairs { row-gap: 36px; }
+.case--tight .case-pairs + p { margin-top: 32px; }
+.case--tight :is(.case-gallery, .case-shift, .case-audience, .case-scope, .case-bars) { margin-top: 28px; }
+.case--tight + .case-foot, .case--tight .case-foot { margin-top: clamp(60px, 7vw, 100px); }
+.case-gallery figcaption em { display: block; font-size: 14px; }
+
 /* — smaller screens — */
 @media (max-width: 960px) {
   .prologue-title, .prologue-go { grid-column: 1 / -1; grid-row: auto; }
