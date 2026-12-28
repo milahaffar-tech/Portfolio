@@ -1,4 +1,4 @@
-/* Mila Haffar — six projects from her notebook, in velvet.
+/* Mila Haffar — eight projects from her notebook, in velvet.
    Direction from Mila's portfolio survey (Ember, Oct 2026) and her notes on the
    first version: golden hour after dark, velvet, film grain and ceramic; her M
    coming together on the first page; every project in one place on the Work
@@ -84,6 +84,16 @@
   --ground: #25201e; --deep: #171312; --accent: #d9ae48;
   --title: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --title-weight: 500; --title-tracking: 0.01em;
   --title-size: clamp(48px, 5.8vw, 96px);
+}
+/* Trotters: dusk on the road, a lit window ahead */
+[data-world="trotters"] {
+  --ground: #1e232b; --deep: #12161c; --accent: #f0b27a;
+  --title: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif; --title-weight: 600; --title-tracking: -0.03em;
+}
+/* Sanofi: graphite and a quiet lavender */
+[data-world="sanofi"] {
+  --ground: #22212a; --deep: #15141a; --accent: #b9addf;
+  --title: 'IBM Plex Sans', 'Helvetica Neue', sans-serif; --title-weight: 500; --title-tracking: -0.02em;
 }
 
 /* — base — */
@@ -210,8 +220,11 @@ strong { font-weight: 600; }
   padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair);
 }
 
-/* — the work: all six projects in one place, each with its name, what it was, and its skills — */
+/* — the work: all eight projects in one place, each with its name, what it was, and its skills — */
 .work-page { padding: 128px var(--gutter) clamp(72px, 10vw, 128px); }
+/* two sections: the in-depth case studies, then the shorter concept and creative work */
+.work-section + .work-section { margin-top: clamp(96px, 12vw, 152px); }
+.work-section-title { padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair); }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 6vw, 88px) var(--col-gap); }
 .work-card { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--ink); }
 .work-card .box { margin-bottom: 14px; }
