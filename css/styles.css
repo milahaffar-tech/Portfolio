@@ -44,7 +44,6 @@
   --r: 14px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-lid: cubic-bezier(0.65, 0, 0.25, 1);
   --ease-light: cubic-bezier(0.4, 0, 0.2, 1);
 
   transition: --ground 1.6s var(--ease-light), --deep 1.6s var(--ease-light), --accent 1.2s var(--ease-light),
@@ -200,40 +199,50 @@ strong { font-weight: 600; }
 .nav-short { display: none; }
 
 /* — prologue — */
-/* The homepage is this one screen: everything is sized to fit the window's height. */
+/* The homepage opens with her positioning and a short note, then three featured projects. */
 .prologue {
-  position: relative; min-height: 100svh;
-  padding: 88px var(--gutter) 24px;
+  position: relative;
+  padding: 104px var(--gutter) clamp(56px, 7vw, 88px);
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
-  align-content: center;
+  align-content: start;
 }
 .prologue-label { grid-column: 1 / -1; text-align: center; }
 .mila { position: relative; width: 100%; overflow: hidden; }
 .mila-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .mila-stage svg { position: absolute; inset: 0; overflow: visible; }
-.mila--hero { grid-column: 1 / -1; width: min(100%, 940px, calc((100svh - 470px) * 2.17)); min-width: min(100%, 420px); margin: 0 auto 4px; aspect-ratio: 1680 / 775; }
+.mila--hero { grid-column: 1 / -1; width: min(100%, 400px); margin: 12px auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
 .prologue-title {
-  grid-column: 1 / 8; align-self: end;
-  font-size: clamp(40px, min(5.8vw, 9.5svh), 92px); font-weight: 300; line-height: 0.98; letter-spacing: -0.028em;
+  grid-column: 1 / 8; grid-row: 3; align-self: start;
+  font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; line-height: 1.04; letter-spacing: -0.024em;
 }
 .prologue-title em { color: var(--accent); font-weight: 300; }
-.prologue-note { grid-column: 9 / 13; align-self: end; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.prologue-note { grid-column: 9 / 13; grid-row: 3 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: var(--muted); }
 .prologue-note .salutation { font-style: italic; color: var(--ink); font-size: 21px; margin-bottom: 0.5em; }
-.prologue-go { grid-column: 1 / -1; justify-self: center; margin-top: clamp(16px, 4svh, 48px); font-size: 19px; }
+.prologue-note .motto { font-style: italic; color: var(--accent); font-size: 19px; margin-top: 1em; }
+.prologue-go { grid-column: 1 / 8; grid-row: 4; justify-self: start; align-self: start; margin-top: clamp(28px, 4vw, 44px); font-size: 19px; }
 
-/* — the work: all six projects in one place, with enough of each to choose — */
+/* three featured projects, the same cards as the Work page */
+.featured { padding: 0 var(--gutter) clamp(72px, 10vw, 128px); }
+.featured-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair);
+}
+
+/* — the work: all six projects in one place, each with its name, what it was, and its skills — */
 .work-page { padding: 128px var(--gutter) clamp(72px, 10vw, 128px); }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 6vw, 88px) var(--col-gap); }
 .work-card { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--ink); }
-.work-card .box { margin-bottom: 18px; }
+.work-card .box { margin-bottom: 14px; }
 .work-card:focus-visible { outline-offset: 10px; }
-/* every title on the Work page in the same face, the site's own voice */
+/* every card title in the same face, the site's own voice */
 .work-title {
   font-family: var(--font-voice); font-weight: 400; letter-spacing: -0.01em; font-variation-settings: normal;
-  font-size: clamp(32px, 3vw, 48px); line-height: 1.05; color: var(--ink);
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); text-wrap: balance;
+  font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--ink); text-wrap: balance;
+  transition: color 0.3s;
 }
-.work-card .pills { margin: 8px 0 0; }
+.work-card:hover .work-title { color: var(--accent); }
+.work-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 42ch; }
+.work-card .pills { margin: 10px 0 0; }
 
 /* Each project's own texture behind its case page's opening, faint and fading at the edges */
 .case-hero { position: relative; isolation: isolate; }
@@ -281,30 +290,11 @@ strong { font-weight: 600; }
   opacity: 0.16;
 }
 
-/* The cover is a print, and a wash of the project's ink lies over it.
-   Hover, focus, or (on touch screens) reaching the upper part of the screen
-   lets the ink bleed across from wherever the pointer came in (--x, --y, set
-   in site.js), with a soft wet edge, while the photo sinks back and blurs
-   under it. The wash carries the project's title, so the title only shows
-   while the cover is open. */
-@property --bleed { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+/* The cover is a print; pointing at it lets it lean in a little. */
 .box {
-  --x: 50%; --y: 100%;
   position: relative; display: block; aspect-ratio: 4 / 3; isolation: isolate;
-  text-decoration: none; color: var(--ink); border-radius: var(--r); overflow: hidden;
+  border-radius: var(--r); overflow: hidden;
   box-shadow: 0 50px 90px -50px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05);
-}
-.kit {
-  position: absolute; inset: 0; z-index: 1; border-radius: var(--r); overflow: hidden;
-  display: grid; place-items: center; padding: 24px; text-align: center;
-  background:
-    radial-gradient(110% 80% at 20% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
-    color-mix(in srgb, color-mix(in srgb, var(--deep) 80%, #000) 55%, transparent);
-  box-shadow: inset 0 0 0 1px var(--hair), inset 0 40px 60px -40px rgb(0 0 0 / 0.8);
-  --bleed: 0%;
-  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--bleed) - 24%), transparent var(--bleed));
-  mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--bleed) - 24%), transparent var(--bleed));
-  transition: --bleed 0.8s var(--ease-lid);
 }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pills li, .pills span { border: 1px solid var(--hair-strong); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
@@ -312,7 +302,7 @@ strong { font-weight: 600; }
 .lid {
   position: absolute; inset: 0; border-radius: var(--r); overflow: hidden;
   background: var(--deep);
-  transition: scale 0.9s var(--ease-out), filter 0.9s var(--ease-out);
+  transition: scale 0.9s var(--ease-out);
 }
 .lid img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .lid::after {
@@ -321,9 +311,7 @@ strong { font-weight: 600; }
   background: linear-gradient(165deg, rgb(255 255 255 / 0.13), transparent 38%), linear-gradient(to top, rgb(0 0 0 / 0.18), transparent 40%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
-/* open: the ink spreads and the print sinks back, quickly, so the title shows almost at once */
-:is(.work-card:hover, .work-card:focus-visible, .box.is-open) .kit { --bleed: 135%; transition-duration: 0.45s; transition-timing-function: var(--ease-out); }
-:is(.work-card:hover, .work-card:focus-visible, .box.is-open) .lid { scale: 1.06; filter: blur(5px) saturate(0.7); transition-duration: 0.5s; }
+:is(.work-card:hover, .work-card:focus-visible) .lid { scale: 1.04; transition-duration: 0.6s; }
 
 .enter {
   display: inline-flex; align-items: baseline; gap: 12px;
@@ -556,8 +544,8 @@ strong { font-weight: 600; }
 
 /* — smaller screens — */
 @media (max-width: 960px) {
-  .prologue-title { grid-column: 1 / -1; }
-  .prologue-note { grid-column: 1 / -1; max-width: 46ch; margin-top: 28px; }
+  .prologue-title, .prologue-go { grid-column: 1 / -1; grid-row: auto; }
+  .prologue-note { grid-column: 1 / -1; grid-row: auto; max-width: 46ch; margin-top: 28px; }
   .case-hero, .case-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .case-hero > *, .case-section > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -576,8 +564,10 @@ strong { font-weight: 600; }
   .topnav a { font-size: 15px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
-  .prologue { padding-top: 92px; }
-  .mila--hero { margin: 24px -8px 20px; width: calc(100% + 16px); }
+  .prologue { padding-top: 88px; }
+  .mila--hero { width: 62%; margin: 8px auto 24px; }
+  .prologue-title { font-size: 34px; }
+  .featured-head { margin-bottom: 28px; }
   .work-page { padding-top: 112px; }
   .work-grid { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
   .case-meta { grid-template-columns: minmax(0, 1fr); }
@@ -597,26 +587,12 @@ strong { font-weight: 600; }
   .topnav a { font-size: 14px; }
 }
 
-/* short phones: the opening still fits one screen */
-@media (max-width: 600px) and (max-height: 760px) {
-  .prologue { padding-top: 76px; padding-bottom: 16px; }
-  .prologue-label { font-size: 10px; }
-  .mila--hero { width: 76%; min-width: 0; margin: 10px auto 12px; }
-  .prologue-title { font-size: 36px; }
-  .prologue-note { margin-top: 16px; font-size: 16px; line-height: 1.5; }
-  .prologue-note .salutation { font-size: 18px; margin-bottom: 0.3em; }
-  .prologue-go { margin-top: 14px; font-size: 17px; }
-}
-
 /* — less motion — */
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
   .grain, .atmosphere::after { animation: none; }
   .js [data-reveal] { opacity: 1; translate: none; transition: none; }
-  /* the ink fades in instead of spreading, and the print stays still */
-  .kit { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity 0.3s ease; }
-  :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .kit { opacity: 1; transition-duration: 0.3s; }
-  .lid, :is(.work-card:hover, .work-card:focus-visible, .box.is-open) .lid { scale: none; filter: none; transition: none; }
+  .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
   .enter span { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
