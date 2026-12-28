@@ -20,7 +20,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on th
 - `work.html`: all eight projects, in two sections.
 - `about.html`: "My story", set as a letter with her photo taped on, and signed.
 - There is no contact page; the nav is Home, Work and My story. Every page's footer links to her Cornell email and LinkedIn.
-- `work/*.html`: one page per project (brief, process, solution), numbered I to VIII in the Work page's order. Trotters and Sanofi are placeholders (cover drawing, title and "This case study is being written.") until Mila sends their content. Each takes its project's world and links to the projects on either side, by title only; the first and last link back to the Work page.
+- `work/*.html`: one page per project (brief, process, solution), numbered I to VIII in the Work page's order. Sanofi is a placeholder (cover drawing, title and "This case study is being written.") until Mila sends its content. Each takes its project's world and links to the projects on either side, by title only; the first and last link back to the Work page.
 
 ## Files
 
