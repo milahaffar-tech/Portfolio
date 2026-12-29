@@ -51,7 +51,7 @@
 :root.is-switching { transition-duration: 0.8s; }
 
 :root, [data-world="home"] {
-  --ground: #2f1f18; --deep: #2f1f18; --accent: #c9a978;
+  --ground: #1f140f; --deep: #1f140f; --accent: #c9a978;
 }
 /* MOF: Aegean stone, a family's textiles */
 [data-world="mof"] {
