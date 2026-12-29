@@ -240,63 +240,76 @@ strong { font-weight: 600; }
 .work-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 42ch; }
 .work-card .pills { margin: 10px 0 0; color: #c9a978; } /* the site's gold, not each project's color */
 
-/* — the Work page: wide photo banners, full width or in uneven pairs, with the text laid over
-   the darkened left side — */
-.banner-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) var(--col-gap); align-items: start; }
-.banner-full { grid-column: span 12; }
-.banner-large { grid-column: span 7; }
-.banner-small { grid-column: span 5; }
+/* — the Work page: the case studies as full-width banners, the last two side by side at the same
+   size, all with the text at the top left. Photographs run edge to edge under one flat dark layer;
+   mockups and drawings are shown whole on a plain color, beside the text. — */
+.banner-grid { --banner-h: clamp(400px, 35vw, 600px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+.banner-full { grid-column: 1 / -1; }
 .banner {
-  position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: clamp(320px, 27vw, 420px);
-  background: var(--ground); color: var(--ink); text-decoration: none;
+  position: relative; isolation: isolate; overflow: hidden; display: block; height: 100%; min-height: var(--banner-h);
+  background: var(--panel, var(--ground)); color: var(--ink); text-decoration: none;
 }
-.banner-small .banner { min-height: clamp(300px, 24vw, 370px); }
-.banner:focus-visible { outline-offset: 6px; }
+.banner:focus-visible, .plate:focus-visible { outline-offset: 6px; }
 .banner-photo { position: absolute; inset: 0; z-index: -1; }
-.banner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); transition: scale 0.9s var(--ease-out); }
-.banner-photo::after {
-  content: ""; position: absolute; inset: 0; transition: opacity 0.5s;
-  background: linear-gradient(90deg, rgb(12 8 6 / 0.6), rgb(12 8 6 / 0.46) 50%, transparent 90%), rgb(12 8 6 / var(--shade, 0.36));
+.banner-photo img, .plate-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%);
+  transition: scale 0.4s ease-out;
 }
-/* brighter photos need a darker layer for the text to stay readable */
-[data-world="botanic"] .banner { --shade: 0.46; }
-[data-world="reset"] .banner { --shade: 0.56; }
-[data-world="yoca"] .banner { --shade: 0.62; }
-[data-world="kintsu"] .banner { min-height: clamp(340px, 36vw, 560px); --focus: 50% 35%; --shade: 0.2; } /* tall enough for the whole lamp */
-/* IthaCard, Trotters and Sanofi: the picture sits beside the text instead of behind it */
-.banner--aside .banner-photo img { position: absolute; }
-.banner--aside .banner-photo::after { background: rgb(12 8 6 / 0.14); }
-.banner--aside .banner-text { max-width: 57%; }
-[data-world="ithacard"] .banner-photo img {
-  top: 0; right: -14%; width: 64%; object-position: 15% 50%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+.banner-text { padding: clamp(24px, 3.6vw, 52px); max-width: 560px; }
+.work-page .work-title { font-size: clamp(28px, 2.7vw, 40px); }
+.banner .work-desc { margin-top: 12px; max-width: 32ch; font-size: 17px; color: var(--ink); }
+.skills { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.65; color: var(--ink); text-wrap: balance; }
+.skills span { display: inline-block; }
+.skills span:not(:last-child)::after { content: "•"; margin: 0 0.5em; }
+
+/* photographs: one flat layer, the same on both */
+:is([data-world="mof"], [data-world="botanic"]) .banner-photo::after { content: ""; position: absolute; inset: 0; background: rgb(20 13 9 / 0.5); }
+[data-world="mof"] .banner { --focus: 88% 50%; }      /* the arches and the bowl, with water and olives behind the text */
+[data-world="botanic"] .banner { --focus: 62% 50%; }  /* the trellis, flowers and signs */
+[data-world="ithacard"] .banner { --panel: #5f4130; --focus: 100% 100%; } /* the phone, whole, at the lower right */
+
+/* mockups and drawings, whole */
+[data-world="trotters"] .banner { --panel: #3a3249; }
+[data-world="sanofi"] .banner { --panel: #26262e; }
+.banner--mockup .banner-text { max-width: 43%; }
+.banner--mockup .banner-photo img { position: absolute; width: auto; object-fit: contain; }
+[data-world="trotters"] .banner-photo img { right: clamp(24px, 5vw, 80px); bottom: 0; height: 88%; max-width: 50%; object-position: 100% 100%; transform-origin: 50% 100%; }
+[data-world="sanofi"] .banner-photo img { right: clamp(24px, 5vw, 80px); top: 12%; height: 76%; max-width: 50%; object-position: 100% 50%; }
+
+/* the concept work: three smaller pictures, with the text below */
+.plate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--col-gap); }
+.plate { display: block; color: var(--ink); text-decoration: none; }
+.plate-photo { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; }
+.work-page .plate .work-title { font-size: clamp(22px, 1.9vw, 27px); }
+.plate .work-desc { margin-top: 8px; font-size: 16px; }
+.plate .skills { margin-top: 10px; font-size: 14px; }
+[data-world="reset"] .plate { --focus: 40% 60%; }
+[data-world="yoca"] .plate { --focus: 48% 50%; }
+
+:is(.banner, .plate):is(:hover, :focus-visible) :is(.banner-photo, .plate-photo) img { scale: 1.02; }
+
+/* Banners arrive with a short slide up, together with their text. They are never hidden. */
+.js .work-page [data-reveal] { opacity: 1; translate: 0 14px; transition: translate 0.4s ease-out; }
+.js .work-page [data-reveal].is-in { translate: 0 0; }
+
+@media (max-width: 1000px) {
+  .banner-grid { --banner-h: 400px; }
+  .banner-half .banner { min-height: 470px; }
 }
-[data-world="trotters"] .banner-photo img { top: 15%; left: 57%; width: auto; height: 100%; max-width: none; border-radius: 10px; }
-[data-world="sanofi"] .banner-photo img {
-  right: 0; bottom: 0; width: 52%; height: 54%; opacity: 0.8;
-  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent); mask-image: radial-gradient(closest-side, #000 80%, transparent);
-}
-[data-world="sanofi"] .banner-text { max-width: none; }
-.banner-text { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 4vw, 60px); }
-.banner .work-title { font-size: clamp(32px, 3.5vw, 52px); }
-.banner .work-desc { margin-top: 18px; max-width: 30ch; font-size: 18px; color: var(--ink); }
-.banner .pills { margin-top: 20px; max-width: 36em; color: #dcc08f; font-weight: 500; }
-.banner:is(:hover, :focus-visible) .banner-photo img { scale: 1.03; }
-.banner:is(:hover, :focus-visible) .banner-photo::after { opacity: 0.88; }
-@media (max-width: 1000px) { .banner-grid > li { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
-  .banner, .banner-small .banner { min-height: 340px; }
-  .banner-text { padding: 28px 24px; }
-  .banner .work-desc { margin-top: 12px; font-size: 17px; }
-  .banner .pills { margin-top: 14px; }
-  .banner-photo::after { background: linear-gradient(rgb(12 8 6 / 0.74), rgb(12 8 6 / 0.66) 70%, rgb(12 8 6 / 0.2)), rgb(12 8 6 / calc(var(--shade, 0.36) - 0.3)); }
-  .banner--aside .banner-text, [data-world="sanofi"] .banner-text { max-width: none; padding-bottom: 236px; } /* room for the picture below */
-  [data-world="ithacard"] .banner-photo img {
-    top: auto; right: 0; bottom: 0; width: 100%; height: 226px;
-    -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%);
-  }
-  [data-world="trotters"] .banner-photo img { top: auto; bottom: 0; left: 24px; width: calc(100% - 48px); height: min(206px, calc((100vw - 88px) * 0.638)); object-position: 50% 0; border-radius: 10px 10px 0 0; }
-  [data-world="sanofi"] .banner-photo img { width: 100%; height: 226px; }
+  .plate-grid { grid-template-columns: 1fr; }
+  /* the mockup goes below the text */
+  .banner--mockup .banner-text { max-width: none; }
+  .banner--mockup { display: flex; flex-direction: column; min-height: 0; }
+  .banner--mockup .banner-photo { position: static; order: 2; margin-top: auto; padding: 4px 24px 0; }
+  .banner--mockup .banner-photo img { position: static; width: 100%; height: auto; max-width: none; }
+  [data-world="sanofi"] .banner-photo { padding-bottom: 28px; }
+}
+@media (max-width: 600px) {
+  .banner-half { grid-column: 1 / -1; }
+  .banner-half .banner { min-height: 400px; }
+  [data-world="ithacard"].banner-half .banner { min-height: max(430px, 122vw); }
+  [data-world="mof"] .banner { --focus: 60% 50%; }
 }
 
 /* Each project's own texture behind its case page's opening, faint and fading at the edges */
@@ -750,7 +763,7 @@ strong { font-weight: 600; }
 :is(.brand, .topnav a, .enter, .ps-links a, .footer a, .case-jump a):is(:hover, :active, :focus-visible),
 :is(.enter, .case-jump a):is(:hover, :active, :focus-visible) :is(span, svg),
 .case-jump a:is(:hover, :active, :focus-visible)::after,
-:is(.work-card, .banner):is(:hover, :active, :focus-visible) .work-title,
+:is(.work-card, .banner, .plate):is(:hover, :active, :focus-visible) .work-title,
 .case-foot a:is(:hover, :active, :focus-visible) :is(.label, .case-foot-title),
 .case-illo:is(:hover, :active) { color: var(--lime); }
 .case-illo { transition: color 0.3s; }
@@ -759,10 +772,10 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
   .grain { animation: none; }
-  .js [data-reveal] { opacity: 1; translate: none; transition: none; }
+  .js [data-reveal], .js .work-page [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
   .enter span, .prologue-go svg { transition: none; }
-  .banner-photo img, .banner:is(:hover, :focus-visible) .banner-photo img { scale: none; transition: none; }
+  :is(.banner-photo, .plate-photo) img, :is(.banner, .plate):is(:hover, :focus-visible) :is(.banner-photo, .plate-photo) img { scale: none; transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

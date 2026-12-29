@@ -1,9 +1,7 @@
-// Shared by every page. Pieces fade in as they reach the screen.
+// Shared by every page. Pieces fade in as they reach the screen; on the Work
+// page they only slide up slightly and are never hidden.
 //
-// On the Work page, each project keeps its own light (the homepage stays one
-// solid brown): pointing at a card lends the page
-// that project's colors for a moment. Nothing names it; the color just changes. On case pages, the drawing beside each section
-// draws itself in. On the homepage, Mila's four handwritten letters start
+// On case pages, the drawing beside each section draws itself in. On the homepage, Mila's four handwritten letters start
 // apart and come together into her M as soon as the page opens.
 (() => {
   const root = document.documentElement;
@@ -19,17 +17,6 @@
     }
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
   document.querySelectorAll('[data-reveal]').forEach((n) => reveal.observe(n));
-
-  // — the light: pointing at a project lends the page its world —
-  const pageWorld = root.dataset.world;
-  document.querySelectorAll('.work-page .work-item[data-world]').forEach((item) => {
-    const on = () => { root.dataset.world = item.dataset.world; };
-    const off = () => { root.dataset.world = pageWorld; };
-    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
-    item.addEventListener('pointerleave', off);
-    item.addEventListener('focusin', on);
-    item.addEventListener('focusout', off);
-  });
 
   // — the drawings on case pages draw themselves in when they reach the screen —
   if (!reduce) {
