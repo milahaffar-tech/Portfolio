@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-One Google Font on every page: Unbounded. Regular (400) is for headings and project titles (`--font-voice`); medium (500) is for all other text (`--font-text`). It is a wide face, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
+One Google Font on every page: Recursive. Regular (400) is for headings and project titles (`--font-voice`); black (900) is for all other text (`--font-text`). Key words in the case studies use the project's accent color, since the text around them is already black weight.
 
 ## Preview locally
 
