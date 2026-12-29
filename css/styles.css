@@ -12,7 +12,7 @@
 @property --deep { syntax: '<color>'; inherits: true; initial-value: #150e0c; }
 @property --accent { syntax: '<color>'; inherits: true; initial-value: #c9a978; }
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #f0e8dd; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #b9ab9b; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #d0c4b6; }
 
 :root {
   /* Golden hour, from the survey: cream, sand, taupe, oxblood, espresso */
@@ -25,7 +25,7 @@
   --paper-ink: #3a2b25;
 
   --ink: var(--cream);
-  --muted: #b9ab9b;
+  --muted: #d0c4b6;
   --hair: rgb(240 232 221 / 0.14);
   --hair-strong: rgb(240 232 221 / 0.26);
 
@@ -202,13 +202,13 @@ strong { font-weight: 600; }
 .mila { position: relative; width: 100%; overflow: hidden; }
 .mila-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .mila-stage svg { position: absolute; inset: 0; overflow: visible; }
-.mila--hero { grid-column: 1 / -1; width: min(100%, 700px); margin: 0 auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
+.mila--hero { grid-column: 1 / -1; width: min(100%, 560px); margin: 0 auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
 .prologue-title {
   grid-column: 1 / 8; grid-row: 2; align-self: start;
   font-size: clamp(36px, 4.4vw, 64px); line-height: 1.1; letter-spacing: -0.015em;
 }
 .prologue-title em { color: var(--accent); }
-.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 90%, var(--ground)); }
 .prologue-note .salutation { font-style: normal; color: var(--ink); font-size: 21px; margin-bottom: 0.5em; }
 .prologue-go { grid-column: 1 / 8; grid-row: 3; justify-self: start; align-self: start; margin: clamp(20px, 3vw, 36px) 0 0 -10px; padding: 8px 10px; }
 .prologue-go svg { display: block; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.5s var(--ease-out); }
@@ -628,7 +628,7 @@ strong { font-weight: 600; }
 /* links from the project overview straight to a part of the page */
 .case-jump { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 14px var(--gutter) 0; }
 .case-jump a { padding: 6px 0; font-size: 16px; font-style: normal; color: var(--muted); text-decoration: none; transition: color 0.3s; }
-.case-jump a::after { content: "↓"; margin-left: 8px; font-family: var(--font-text); color: var(--accent); }
+.case-jump a::after { content: "↓"; margin-left: 8px; font-family: Arial, sans-serif; font-size-adjust: none; color: var(--accent); }
 .case-jump a:is(:hover, :focus-visible) { color: var(--ink); }
 /* keep a linked section's title clear of the top bar */
 .case-section[id] { scroll-margin-top: 10px; }
@@ -670,7 +670,7 @@ strong { font-weight: 600; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
-  .mila--hero { width: 100%; margin: 0 auto 24px; }
+  .mila--hero { width: 80%; margin: 0 auto 20px; }
   .prologue-title { font-size: 34px; }
   .featured-head { margin-bottom: 28px; }
   .work-page { padding-top: 112px; }
