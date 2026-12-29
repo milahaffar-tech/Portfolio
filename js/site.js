@@ -1,8 +1,8 @@
 // Shared by every page. Pieces fade in as they reach the screen; on the Work
 // page they rise into place from below without fading.
 //
-// On case pages, the drawing beside each section draws itself in. On the homepage, Mila's four handwritten letters start
-// apart and come together into her M as soon as the page opens.
+// On case pages, the drawing beside each section draws itself in. On the homepage, Mila's four handwritten letters stay
+// apart and come together into her M when pointed at or tapped.
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +17,34 @@
     }
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
   document.querySelectorAll('[data-reveal]').forEach((n) => reveal.observe(n));
+
+  // — the featured row: the arrows slide it one screenful at a time —
+  document.querySelectorAll('[data-slider]').forEach((slider) => {
+    const track = slider.querySelector('.slider-track');
+    const prev = slider.querySelector('.slider-prev');
+    const next = slider.querySelector('.slider-next');
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const focused = document.activeElement;
+      prev.hidden = track.scrollLeft < 8;
+      next.hidden = track.scrollLeft > max - 8;
+      if (focused === prev && prev.hidden) next.focus();
+      if (focused === next && next.hidden) prev.focus();
+      const cover = track.querySelector('.box');
+      slider.style.setProperty('--cover', `${cover.offsetHeight}px`);
+    };
+    const go = (dir) => {
+      const items = track.children;
+      const step = items[1].offsetLeft - items[0].offsetLeft;
+      const count = Math.max(1, Math.floor((track.clientWidth + 40) / step));
+      track.scrollBy({ left: dir * count * step, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 
   // — the drawings on case pages draw themselves in when they reach the screen —
   if (!reduce) {
@@ -34,45 +62,29 @@
   // — the M —
   if (!window.Mila) return;
 
-  // Her four letters start apart, drifting a little on their own, then come
-  // together into her M and rest there. Starts once at least half of el is
-  // on screen.
-  const GATHER = [
-    { hold: 150 },            // M, i, L, A, apart
-    { to: 1, ms: 850 },       // they come together into her M
-  ];
-  function gather(el, sign, { spread = 1, steps = GATHER } = {}) {
-    if (reduce) { sign.set(1, { spread }); return; }
-    sign.set(0, { spread, gesture: 'gather' });
-    // When each step starts and what p it starts from.
-    let t = 0, p = 0;
-    const plan = steps.map((step) => {
-      const s = { ...step, at: t, from: p };
-      t += step.hold || step.ms;
-      if (step.to !== undefined) p = step.to;
-      return s;
-    });
-    const total = t;
-    let start = 0;
-    const frame = (now) => {
-      if (!start) start = now;
-      const elapsed = now - start;
-      let step = plan[0];
-      for (const s of plan) if (s.at <= elapsed) step = s;
-      if (elapsed >= total) { sign.set(1, { spread, gesture: 'gather' }); return; }
-      const k = step.hold ? 0 : clamp01((elapsed - step.at) / step.ms);
-      const to = step.to ?? step.from;
-      sign.set(step.from + (to - step.from) * k, { spread, time: now, gesture: 'gather' });
-      requestAnimationFrame(frame);
-    };
-    const seen = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      seen.disconnect();
-      requestAnimationFrame(frame);
-    }, { threshold: 0.5 });
-    seen.observe(el);
-  }
-
+  // Her four letters stay apart, drifting a little on their own. Pointing at
+  // them (or tapping, on a touch screen) brings them together into her M;
+  // moving away lets them drift apart again.
   const heroEl = document.querySelector('[data-mila="hero"]');
-  if (heroEl) gather(heroEl, Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' }), { spread: 1.6 });
+  if (!heroEl) return;
+  const sign = Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' });
+  const MS = 850;
+  let p = 0, target = 0, last = 0, frame = 0, visible = true;
+  const draw = (now) => sign.set(p, { spread: 1.6, time: reduce ? 0 : now, gesture: 'gather' });
+  const tick = (now) => {
+    frame = 0;
+    const step = last ? Math.min(now - last, 50) / MS : 0;
+    last = now;
+    p = reduce ? target : clamp01(p + Math.sign(target - p) * Math.min(step, Math.abs(target - p)));
+    draw(now);
+    // joined, off screen or with less motion there is nothing left to move
+    if (visible && !(p === target && (reduce || p === 1))) frame = requestAnimationFrame(tick);
+    else last = 0;
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  const aim = (to) => { target = to; wake(); };
+  heroEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') aim(1); });
+  heroEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') aim(0); });
+  heroEl.addEventListener('click', () => { if (!window.matchMedia('(hover: hover)').matches) aim(target ? 0 : 1); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(heroEl);
 })();
