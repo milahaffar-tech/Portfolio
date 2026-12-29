@@ -672,7 +672,7 @@ strong { font-weight: 600; }
   body { font-size: 18px; }
   .topbar { padding-top: 16px; }
   .brand { font-size: 11px; letter-spacing: 0.22em; }
-  .prologue-label { letter-spacing: 0.1em; }
+  .prologue-label { letter-spacing: 0.16em; text-wrap: balance; }
   .topnav { gap: 14px; }
   .topnav a { font-size: 15px; }
   .nav-long { display: none; }
