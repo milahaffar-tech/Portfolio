@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-One Google Font on every page: Unbounded. Regular (400) is for headings and project titles (`--font-voice`); medium (500) is for all other text (`--font-text`). It is a wide face, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
+One Google Font on every page: Syne. Regular (400) is for headings and project titles (`--font-voice`); extrabold (800) is for all other text (`--font-text`). The extrabold is very wide, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
 
 ## Preview locally
 

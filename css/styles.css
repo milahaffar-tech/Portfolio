@@ -26,11 +26,12 @@
 
   --ink: var(--cream);
   --muted: #d0c4b6;
+  --lime: #d0f35d; /* the headline's period, the home arrow, and links and icons on hover */
   --hair: rgb(240 232 221 / 0.14);
   --hair-strong: rgb(240 232 221 / 0.26);
 
-  --font-voice: 'Unbounded', 'Helvetica Neue', Arial, sans-serif;
-  --font-text: 'Unbounded', 'Helvetica Neue', Arial, sans-serif;
+  --font-voice: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Syne', 'Helvetica Neue', Arial, sans-serif;
   --font-label: var(--font-text);
   --title: var(--font-voice);
   --title-weight: 400;
@@ -97,29 +98,30 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-text);
-  /* Unbounded is very wide: this sets it smaller than the sizes below, here for text
+  /* Syne ExtraBold is very wide: this sets it smaller than the sizes below, here for text
      and again for headings */
   font-size-adjust: 0.44;
   font-optical-sizing: auto;
   font-variant-numeric: lining-nums;
-  font-size: 19px; line-height: 1.6; font-weight: 500;
+  font-size: 19px; line-height: 1.6; font-weight: 800;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* one typeface: Unbounded regular for headings and project titles, medium for text */
+/* one typeface: Syne regular for headings and project titles, extrabold for text */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
-  font-family: var(--font-voice); font-size-adjust: 0.39;
+  font-family: var(--font-voice); font-size-adjust: 0.47;
 }
-/* smaller headings are set larger, so regular still leads the medium text below them */
-h3, .work-title, .case-body :is(.aud-name, .shift-title) { font-size-adjust: 0.48; font-weight: 400; }
+/* smaller headings are set larger, so regular still leads the extrabold text below them */
+h3, .work-title, .case-body :is(.aud-name, .shift-title) { font-size-adjust: 0.56; font-weight: 400; }
 p { margin: 0 0 0.9em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 img { display: block; max-width: 100%; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 em { font-style: normal; }
-strong { font-weight: 700; }
+strong { font-weight: 800; color: var(--ink); }
+.case-body strong { color: var(--accent); } /* the text is already extrabold, so color marks key words */
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
@@ -138,10 +140,10 @@ strong { font-weight: 700; }
 .label, .brand, .letter h2:not(.label), .case-meta dt, .step-num { font-family: var(--font-label); font-size-adjust: 0.505; }
 .label {
   font-size: 12px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase;
-  font-weight: 500; color: var(--muted); margin: 0;
+  font-weight: 800; color: var(--muted); margin: 0;
 }
 .title {
-  font-family: var(--title); font-size-adjust: 0.39; font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
+  font-family: var(--title); font-size-adjust: 0.47; font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
   font-variation-settings: var(--title-features); font-optical-sizing: auto;
 }
 
@@ -179,16 +181,15 @@ strong { font-weight: 700; }
 }
 .brand { transition: opacity 0.4s; }
 .brand {
-  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800;
   text-decoration: none; white-space: nowrap;
 }
 .topnav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
 .topnav a {
   font-size: 16px; font-style: normal; color: var(--muted); text-decoration: none;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
-  transition: color 0.3s, background-size 0.5s var(--ease-out);
+  transition: color 0.3s;
 }
-.topnav a:hover, .topnav a[aria-current="page"] { color: var(--ink); background-size: 100% 1px; }
+.topnav a[aria-current="page"] { color: var(--ink); }
 .topnav a { white-space: nowrap; }
 .nav-short { display: none; }
 
@@ -208,7 +209,6 @@ strong { font-weight: 700; }
   grid-column: 1 / 8; grid-row: 2; align-self: start;
   font-size: clamp(36px, 4.4vw, 64px); line-height: 1.1; letter-spacing: -0.015em;
 }
-.prologue { --lime: #d0f35d; } /* only the headline's period and the arrow */
 .prologue-title em { color: var(--accent); }
 .prologue-title .dot { color: var(--lime); }
 .prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 90%, var(--ground)); }
@@ -239,7 +239,6 @@ strong { font-weight: 700; }
   font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--ink); text-wrap: balance;
   transition: color 0.3s;
 }
-.work-card:hover .work-title { color: var(--accent); }
 .work-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 42ch; }
 .work-card .pills { margin: 10px 0 0; }
 
@@ -305,7 +304,6 @@ strong { font-weight: 700; }
 
 .ps-links { display: flex; justify-content: center; gap: 28px; font-size: 16px; }
 .ps-links a { color: var(--muted); text-decoration: none; font-style: normal; }
-.ps-links a:hover { color: var(--ink); }
 
 /* — footer — */
 .footer {
@@ -314,7 +312,6 @@ strong { font-weight: 700; }
   font-size: 14px; color: var(--muted);
 }
 .footer a { color: var(--muted); text-decoration: none; font-style: normal; }
-.footer a:hover { color: var(--ink); }
 .footer-contact { display: flex; gap: 20px; flex-wrap: wrap; }
 
 /* — about: a letter on the table — */
@@ -327,9 +324,9 @@ strong { font-weight: 700; }
 }
 .letter .label { color: var(--oxblood); }
 .letter h1 { font-size: clamp(42px, 6vw, 76px); font-weight: 400; letter-spacing: -0.025em; line-height: 1; margin: 18px 0 32px; color: #2c201b; }
-.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--oxblood); margin: 36px 0 12px; }
+.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--oxblood); margin: 36px 0 12px; }
 .letter p { font-size: 19px; line-height: 1.75; }
-.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 500; }
+.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 800; }
 /* her photo: a print set on the letter, held by a strip of tape */
 .letter-photo {
   float: right; position: relative; width: clamp(140px, 30%, 230px); margin: -6px -4px 22px 28px;
@@ -354,7 +351,7 @@ strong { font-weight: 700; }
 }
 .case-hero > .label { grid-column: 1 / -1; color: var(--accent); }
 .case-title { grid-column: 1 / 9; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; }
-.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 500; }
+.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 800; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
 .case-cover {
   margin: clamp(48px, 7vw, 96px) var(--gutter) 0; overflow: hidden; position: relative;
@@ -372,7 +369,7 @@ strong { font-weight: 700; }
 }
 .case-meta div { padding: 16px 20px 18px 0; }
 .case-meta div + div { border-left: 1px solid var(--hair); padding-left: 20px; }
-.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 800; }
 .case-meta dd { margin: 0; font-size: 16px; line-height: 1.45; }
 
 .case-section {
@@ -447,7 +444,7 @@ strong { font-weight: 700; }
 .case-gallery a { display: block; cursor: zoom-in; background: var(--backdrop); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .case-gallery figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.case-gallery strong { display: block; font-weight: 700; font-size: 18px; color: var(--ink); }
+.case-gallery strong { display: block; font-weight: 800; font-size: 18px; color: var(--ink); }
 @media (max-width: 600px) {
   .case-gallery figcaption { margin-top: 10px; font-size: 14px; }
   .case-gallery strong { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
@@ -477,7 +474,7 @@ strong { font-weight: 700; }
 /* what was planned beside what was built first, row by row */
 .case-scope { margin: 36px 0 0; }
 .case-scope table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; }
-.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 500; }
+.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 800; }
 .case-scope th:first-child { width: 20%; padding-left: 0; }
 .case-scope td, .case-scope thead th:not(:first-child) { width: 40%; }
 .case-scope tbody th { font-size: 19px; font-style: normal; }
@@ -489,8 +486,13 @@ strong { font-weight: 700; }
 @media (max-width: 600px) {
   .case-scope table { font-size: 15px; line-height: 1.4; }
   .case-scope th, .case-scope td { padding: 12px 8px; }
-  .case-scope th:first-child { width: 25%; }
-  .case-scope td, .case-scope thead th:not(:first-child) { width: auto; }
+  /* two columns, with each area's name on its own line above */
+  .case-scope :is(th, td) { width: auto !important; min-width: 0; padding: 10px 12px; font-size: 14px; }
+  .case-scope tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .case-scope table, .case-scope thead, .case-scope tbody { display: block; }
+  .case-scope thead th:first-child { display: none; }
+  .case-scope tbody th:first-child { grid-column: 1 / -1; padding: 18px 0 4px; border-bottom: 0; }
+  .case-scope tr > :nth-child(2) { padding-left: 0; }
   .case-scope tbody th { font-size: 16px; }
 }
 /* two measurements as horizontal bars, with one finding beside them */
@@ -587,8 +589,8 @@ strong { font-weight: 700; }
 /* whose work a part is: the group's or Mila's own */
 .case-credit { margin: 4px 0 16px; }
 .case-credit span { border-color: var(--accent); color: var(--accent); }
-.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 500; margin-bottom: 28px; }
-.case-lead strong { font-weight: 700; }
+.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 800; margin-bottom: 28px; }
+.case-lead strong { font-weight: 800; }
 .step { margin: 0 0 40px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .step:last-child { margin-bottom: 0; }
 .case-photo + .step { margin-top: 44px; }
@@ -604,7 +606,7 @@ strong { font-weight: 700; }
   border-radius: 50%; background: var(--accent);
 }
 .case-callout {
-  font-style: normal; font-weight: 500; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
+  font-style: normal; font-weight: 800; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
   margin-top: 36px !important; padding: 26px 0 0; border-top: 1px solid var(--accent); color: var(--ink);
 }
 
@@ -619,7 +621,6 @@ strong { font-weight: 700; }
 .case-foot a + a { border-left: 1px solid var(--hair); padding-left: var(--col-gap); text-align: right; justify-items: end; }
 .case-foot .label { color: var(--muted); }
 .case-foot-title { font-size: clamp(40px, 5vw, 76px); line-height: 0.95; color: var(--ink); transition: color 0.3s; }
-.case-foot a:hover .case-foot-title { color: var(--accent); }
 
 /* — entrances — */
 .js [data-reveal] {
@@ -632,7 +633,6 @@ strong { font-weight: 700; }
 .case-jump { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 14px var(--gutter) 0; }
 .case-jump a { padding: 6px 0; font-size: 16px; font-style: normal; color: var(--muted); text-decoration: none; transition: color 0.3s; }
 .case-jump a::after { content: "↓"; margin-left: 8px; font-family: Arial, sans-serif; font-size-adjust: none; color: var(--accent); }
-.case-jump a:is(:hover, :focus-visible) { color: var(--ink); }
 /* keep a linked section's title clear of the top bar */
 .case-section[id] { scroll-margin-top: 10px; }
 @media (max-width: 960px) { .case-section[id] { scroll-margin-top: 48px; } }
@@ -667,9 +667,9 @@ strong { font-weight: 700; }
 @media (max-width: 600px) {
   body { font-size: 18px; }
   .topbar { padding-top: 16px; }
-  .brand { font-size: 11px; letter-spacing: 0.12em; }
-  .topnav { gap: 14px; }
-  .topnav a { font-size: 15px; }
+  .brand { font-size: 10.5px; letter-spacing: 0.05em; }
+  .topnav { gap: 12px; }
+  .topnav a { font-size: 13.5px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
@@ -687,13 +687,36 @@ strong { font-weight: 700; }
   .letter-photo::before { width: 64px; height: 18px; top: -9px; }
 }
 
+@media (max-width: 420px) {
+  .brand { font-size: 9.5px; }
+  .topnav { gap: 10px; }
+  .topnav a { font-size: 13px; }
+  .shift-panel { padding: 16px; }
+  .shift-source, .shift-trips li { padding: 10px; }
+  .shift-trips { gap: 8px; }
+  .shift-pref { padding: 2px 7px; font-size: 11px; }
+  .case-scope :is(th, td) { font-size: 13px; }
+  .case-gallery strong { font-size: 13px; }
+}
 /* the narrowest phones: the menu still fits on one line */
 @media (max-width: 359px) {
-  .topbar { gap: 10px; }
-  .brand { font-size: 10px; letter-spacing: 0.14em; }
-  .topnav { gap: 10px; }
-  .topnav a { font-size: 14px; }
+  .topbar { gap: 8px; }
+  .case-scope :is(th, td) { padding-inline: 8px; font-size: 11.5px; }
+  .case-gallery strong { font-size: 11px; }
+  .case-gallery figcaption { overflow-wrap: anywhere; }
+  .brand { font-size: 9px; letter-spacing: 0.02em; }
+  .topnav { gap: 9px; }
+  .topnav a { font-size: 12px; }
 }
+
+/* — links and icons turn lime when pointed at, pressed or reached by keyboard — */
+:is(.brand, .topnav a, .enter, .ps-links a, .footer a, .case-jump a):is(:hover, :active, :focus-visible),
+:is(.enter, .case-jump a):is(:hover, :active, :focus-visible) :is(span, svg),
+.case-jump a:is(:hover, :active, :focus-visible)::after,
+.work-card:is(:hover, :active, :focus-visible) .work-title,
+.case-foot a:is(:hover, :active, :focus-visible) :is(.label, .case-foot-title),
+.case-illo:is(:hover, :active) { color: var(--lime); }
+.case-illo { transition: color 0.3s; }
 
 /* — less motion — */
 @media (prefers-reduced-motion: reduce) {
