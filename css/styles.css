@@ -139,7 +139,7 @@ strong { font-weight: 600; }
 }
 .topnav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
 .topnav a {
-  font-size: 16px; font-style: normal; color: var(--muted); text-decoration: none;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none;
   transition: color 0.3s;
 }
 .topnav a[aria-current="page"] { color: var(--ink); }
@@ -736,7 +736,7 @@ strong { font-weight: 600; }
   .topbar { padding-top: 16px; }
   .brand { font-size: 11px; letter-spacing: 0.22em; }
   .topnav { gap: 14px; }
-  .topnav a { font-size: 15px; }
+  .topnav a { font-size: 13px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
@@ -754,18 +754,18 @@ strong { font-weight: 600; }
   .letter-photo::before { width: 64px; height: 18px; top: -9px; }
 }
 
-/* phones: the four menu items still fit on one line with her name */
+/* phones: the menu still fits on one line with her name */
 @media (max-width: 420px) {
   .topbar { gap: 12px; }
   .brand { font-size: 10.5px; letter-spacing: 0.16em; }
   .topnav { gap: 12px; }
-  .topnav a { font-size: 14.5px; }
+  .topnav a { font-size: 12.5px; }
 }
 @media (max-width: 374px) {
   .topbar { gap: 10px; }
   .brand { font-size: 10px; letter-spacing: 0.06em; }
   .topnav { gap: 9px; }
-  .topnav a { font-size: 13px; }
+  .topnav a { font-size: 11.5px; letter-spacing: 0.05em; }
 }
 
 /* — links and icons turn lime when pointed at, pressed or reached by keyboard — */
