@@ -147,39 +147,41 @@ strong { font-weight: 600; }
 .nav-short { display: none; }
 
 /* — prologue — */
-/* The homepage opens with her positioning and a short note, then three featured projects. */
+/* The homepage opens with her M, large, then her field and city on the left and a
+   short note on the right. The line above the selected work closes the first screen. */
 .prologue {
   position: relative;
-  padding: 104px var(--gutter) clamp(56px, 7vw, 88px);
+  padding: 88px var(--gutter) clamp(40px, 4.5vw, 64px);
+  min-height: min(calc(100svh - 76px), 960px);
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
-  align-content: start;
+  grid-template-rows: 1fr auto;
 }
 .mila { position: relative; width: 100%; overflow: hidden; }
 .mila-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .mila-stage svg { position: absolute; inset: 0; overflow: visible; }
-.mila--hero { grid-column: 1 / -1; width: min(100%, 560px); margin: 0 auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
-.prologue-title {
-  grid-column: 1 / 8; grid-row: 2; align-self: start;
-  font-size: clamp(36px, 4.4vw, 64px); line-height: 1.1; letter-spacing: -0.015em;
+.mila--hero { grid-column: 1 / -1; width: min(100%, 800px, 92svh); align-self: center; margin: 0 auto clamp(20px, 3vw, 40px); aspect-ratio: 1680 / 775; }
+.prologue-place { grid-column: 1 / 7; align-self: center; line-height: 1.9; }
+.prologue-note {
+  grid-column: 7 / 13; max-width: 27em;
+  font-family: "Playfair Display", Georgia, serif; font-size: clamp(21px, 1.7vw, 25px); line-height: 1.42;
 }
-.prologue-title em { color: var(--accent); }
-.prologue-title .dot { color: var(--lime); }
-.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; margin-top: 10px; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 90%, var(--ground)); }
-.prologue-go { grid-column: 1 / 8; grid-row: 3; justify-self: start; align-self: start; margin: clamp(20px, 3vw, 36px) 0 0 -10px; padding: 8px 10px; }
-/* pen marks on the note: a ring and two underlines */
+/* the pen ring on the note */
 .mark-ring { margin: 0 5px; }
-.mark-ring, .mark-line { position: relative; display: inline-block; white-space: nowrap; }
-.mark-ring svg, .mark-line svg { position: absolute; overflow: visible; fill: none; stroke: #afc338; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-.mark-ring path, .mark-line path { vector-effect: non-scaling-stroke; }
+.mark-ring { position: relative; display: inline-block; white-space: nowrap; }
+.mark-ring svg { position: absolute; overflow: visible; fill: none; stroke: #afc338; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.mark-ring path { vector-effect: non-scaling-stroke; }
 .mark-ring svg { left: -6px; top: -2px; width: calc(100% + 12px); height: calc(100% + 5px); }
-.mark-line svg { left: 0; bottom: -3px; width: 100%; height: 6px; }
-.prologue-go svg { display: block; fill: none; stroke: var(--lime); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.5s var(--ease-out); }
-.prologue-go:hover svg { translate: 0 6px; }
 
-/* three featured projects, as cards */
+/* the arrow at the end of the line above the selected work */
+.prologue-go { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px -12px -12px 0; border-radius: 50%; transition: background-color 0.3s; }
+.prologue-go:is(:hover, :active, :focus-visible) { background: var(--lime); }
+.prologue-go svg { fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.featured-all { margin-top: 40px; }
+
+/* the selected projects, as cards */
 .featured { scroll-margin-top: 48px; padding: 0 var(--gutter) clamp(72px, 10vw, 128px); }
 .featured-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair);
 }
 
@@ -717,8 +719,8 @@ strong { font-weight: 600; }
 
 /* — smaller screens — */
 @media (max-width: 960px) {
-  .prologue-title, .prologue-go { grid-column: 1 / -1; grid-row: auto; }
-  .prologue-note { grid-column: 1 / -1; grid-row: auto; max-width: 46ch; margin-top: 28px; }
+  .prologue-place, .prologue-note { grid-column: 1 / -1; }
+  .prologue-note { margin-top: 24px; }
   .case-hero, .case-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .case-hero > *, .case-section > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -738,9 +740,8 @@ strong { font-weight: 600; }
   .topnav a { font-size: 13px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
-  .prologue { padding-top: 88px; }
-  .mila--hero { width: 80%; margin: 0 auto 20px; }
-  .prologue-title { font-size: 34px; }
+  .prologue { padding-top: 76px; }
+  .mila--hero { width: 100%; margin: 0 auto 24px; }
   .featured-head { margin-bottom: 28px; }
   .work-page { padding-top: 112px; }
   .work-grid { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
@@ -791,8 +792,6 @@ strong { font-weight: 600; }
 /* the drawings take the darker green of the pen marks */
 :root .case-illo:is(:hover, :active) { color: #7f9022; }
 /* the arrow is brown on a lime circle, for the same reason */
-.prologue-go { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; margin-left: 0; border-radius: 50%; background: var(--lime); }
-.prologue-go svg { height: 30px; stroke: var(--ink); stroke-width: 2; }
 /* the bar at the top: solid brown with cream text, turning white with brown text once the page is scrolled */
 :root .topbar { --ink: var(--cream); --muted: #d8c9ba; padding-block: 20px; color: var(--ink); background: #3b251b; }
 :root .topbar :is(.brand, .topnav a):is(:hover, :active, :focus-visible) { color: var(--lime); background: none; box-shadow: none; }
@@ -808,7 +807,7 @@ strong { font-weight: 600; }
   :root { transition: none; }
   .js [data-reveal], .js .work-page [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
-  :root .topbar, :root .topbar :is(.brand, .topnav a), .enter span, .prologue-go svg, .slider-go, .work-logo img + img { transition: none; }
+  :root .topbar, :root .topbar :is(.brand, .topnav a), .enter span, .prologue-go, .slider-go, .work-logo img + img { transition: none; }
   :is(.banner-photo, .plate-photo) img, :is(.banner, .plate):is(:hover, :focus-visible) :is(.banner-photo, .plate-photo) img { scale: none; transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
