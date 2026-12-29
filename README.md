@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-Two Google Fonts on every page. Playfair Display (`--font-voice`) is for headings and project titles. Unbounded (`--font-text`) is for all other text: light (300), with 400 for small labels and 500 for key words. Unbounded is a wide face, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
+Two Google Fonts on every page. Playfair Display (`--font-voice`) is for headings and project titles. Unbounded (`--font-text`) is for all other text: regular (400), with 500 for small labels and 600 for key words. Unbounded is a wide face, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
 
 ## Preview locally
 
