@@ -2,7 +2,7 @@
 // page they rise into place from below without fading.
 //
 // On case pages, the drawing beside each section draws itself in. On the homepage, Mila's four handwritten letters stay
-// apart and come together into her M when pointed at or tapped.
+// apart and come together into her M when the page is first scrolled.
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,9 +70,9 @@
   // — the M —
   if (!window.Mila) return;
 
-  // Her four letters stay apart, drifting a little on their own. Pointing at
-  // them (or tapping, on a touch screen) brings them together into her M,
-  // and they stay together until the page is loaded again.
+  // Her four letters stay apart, drifting a little on their own. The first
+  // scroll brings them together into her M, and they stay together until the
+  // page is loaded again.
   const heroEl = document.querySelector('[data-mila="hero"]');
   if (!heroEl) return;
   const sign = Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' });
@@ -90,8 +90,18 @@
     else last = 0;
   };
   const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-  const aim = (to) => { target = to; wake(); };
-  heroEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') aim(1); });
-  heroEl.addEventListener('click', () => aim(1));
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(heroEl);
+  const join = () => {
+    if (window.scrollY < 4) return;
+    target = 1;
+    window.removeEventListener('scroll', join);
+    wake();
+  };
+  window.addEventListener('scroll', join, { passive: true });
+  join();
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    // scrolled past before they finished: have them joined on the way back
+    if (!visible && target === 1) { p = 1; draw(0); }
+    if (visible) wake();
+  }).observe(heroEl);
 })();

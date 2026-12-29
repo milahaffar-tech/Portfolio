@@ -164,8 +164,7 @@ strong { font-weight: 600; }
 }
 .prologue-title em { color: var(--accent); }
 .prologue-title .dot { color: var(--lime); }
-.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 90%, var(--ground)); }
-.prologue-note .salutation { font-style: normal; color: var(--ink); font-size: 21px; margin-bottom: 0.5em; }
+.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; margin-top: 10px; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 90%, var(--ground)); }
 .prologue-go { grid-column: 1 / 8; grid-row: 3; justify-self: start; align-self: start; margin: clamp(20px, 3vw, 36px) 0 0 -10px; padding: 8px 10px; }
 /* pen marks on the note: a ring and two underlines */
 .mark-ring { margin: 0 5px; }
