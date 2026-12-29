@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-One Google Font on every page: Eczar. Regular (400) is for headings and project titles (`--font-voice`); bold (700) is for all other text (`--font-text`). Key words in the case studies use the project's accent color, since the text around them is already bold.
+One Google Font on every page: Space Grotesk. Regular (400) is for headings and project titles (`--font-voice`); bold (700) is for all other text (`--font-text`). Key words in the case studies use the project's accent color, since the text around them is already bold.
 
 ## Preview locally
 
