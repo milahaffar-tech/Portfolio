@@ -1,5 +1,5 @@
 // Mila's handwritten name. Her letters start apart and gather into one word.
-// On the dark ground every letter is white; on paper each keeps its own ink.
+// On white every letter is brown; on paper each keeps its own ink.
 //
 // An instance is driven by set(p, { spread, time }):
 //   spread  how far apart the separate letters sit (1 is the drawing's own spacing)
@@ -13,8 +13,8 @@
 // was ported from the Claude Design file (mila.jsx, animations-v3.jsx).
 //
 // Usage: Mila.create(element, { tone, crop, float }) returns { set }. tone is
-// "dark" (colored inks on the velvet ground, the default) or "light" (deeper
-// inks for paper). Elements with data-mila="static" are drawn joined on load,
+// "dark" (white, the default), "brown" (for the white homepage) or "light"
+// (deeper inks for paper). Elements with data-mila="static" are drawn joined on load,
 // with no motion.
 (() => {
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -30,6 +30,7 @@
   // Each letter's own ink, then the one ink they share once joined.
   const INKS = {
     dark: { M: '#ffffff', I: '#ffffff', L: '#ffffff', A: '#ffffff', end: '#ffffff' },
+    brown: { M: '#3b251b', I: '#3b251b', L: '#3b251b', A: '#3b251b', end: '#3b251b' },
     light: { M: '#1f3a8a', I: '#14532d', L: '#991b1b', A: '#581c87', end: '#2a201c' },
   };
   // The gesture, as shares of p. The letters set off a beat apart and arrive

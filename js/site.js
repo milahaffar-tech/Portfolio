@@ -74,5 +74,5 @@
   }
 
   const heroEl = document.querySelector('[data-mila="hero"]');
-  if (heroEl) gather(heroEl, Mila.create(heroEl, { crop: 'wide', float: 16 }), { spread: 1.6 });
+  if (heroEl) gather(heroEl, Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' }), { spread: 1.6 });
 })();

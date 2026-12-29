@@ -53,6 +53,11 @@
 :root, [data-world="home"] {
   --ground: #1f140f; --deep: #1f140f; --accent: #c9a978;
 }
+/* The home, Work and About pages: brown on white. The case pages stay dark, in their own colors. */
+:root[data-world="home"], :root[data-world="home"] [data-world="home"] {
+  --ground: #ffffff; --deep: #ffffff; --accent: #8f6238; --ink: #3b251b; --muted: #6e574a;
+  --hair: rgb(59 37 27 / 0.18); --hair-strong: rgb(59 37 27 / 0.32);
+}
 /* MOF: Aegean stone, a family's textiles */
 [data-world="mof"] {
   --ground: #1d2730; --deep: #10171d; --accent: #d9c7a7;
@@ -238,7 +243,7 @@ strong { font-weight: 600; }
   transition: color 0.3s;
 }
 .work-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 42ch; }
-.work-card .pills { margin: 10px 0 0; color: #c9a978; } /* the site's gold, not each project's color */
+.work-card .pills { margin: 10px 0 0; color: #8f6238; } /* the site's brown, not each project's color */
 
 /* — the Work page: the case studies as full-width banners, the last two side by side at the same
    size, all with the text at the top left. Photographs run edge to edge under one flat dark layer;
@@ -247,7 +252,7 @@ strong { font-weight: 600; }
 .banner-full { grid-column: 1 / -1; }
 .banner {
   position: relative; isolation: isolate; overflow: hidden; display: block; height: 100%; min-height: var(--banner-h);
-  background: var(--panel, var(--ground)); color: var(--ink); text-decoration: none;
+  --ink: var(--cream); background: var(--panel, var(--ground)); color: var(--ink); text-decoration: none;
 }
 .banner:focus-visible, .plate:focus-visible { outline-offset: 6px; }
 .banner-photo { position: absolute; inset: 0; z-index: -1; }
@@ -775,6 +780,20 @@ strong { font-weight: 600; }
 .case-foot a:is(:hover, :active, :focus-visible) :is(.label, .case-foot-title),
 .case-illo:is(:hover, :active) { color: var(--lime); }
 .case-illo { transition: color 0.3s; }
+
+/* On white, lime lettering can't be read, so the lime goes behind the words, like a highlighter. */
+:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a) { transition: background-color 0.3s; box-decoration-break: clone; }
+:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a):is(:hover, :active, :focus-visible),
+:root[data-world="home"] .enter:is(:hover, :active, :focus-visible) span { color: var(--ink); }
+:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a):is(:hover, :active, :focus-visible) { background-color: var(--lime); box-shadow: 0 0 0 5px var(--lime); }
+:root[data-world="home"] :is(.work-card, .plate) .work-title { width: fit-content; padding: 0 0.18em; margin: 0 -0.18em; transition: background-color 0.3s; }
+:root[data-world="home"] :is(.work-card, .plate):is(:hover, :active, :focus-visible) .work-title { color: var(--ink); background-color: var(--lime); }
+/* the arrow is brown on a lime circle, for the same reason */
+.prologue-go { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; margin-left: 0; border-radius: 50%; background: var(--lime); }
+.prologue-go svg { height: 30px; stroke: var(--ink); stroke-width: 2; }
+/* softer shadows than on the dark pages */
+:root[data-world="home"] .box { box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45); }
+:root[data-world="home"] .letter { box-shadow: 0 30px 60px -36px rgb(59 37 27 / 0.4), 0 0 0 1px rgb(59 37 27 / 0.06); }
 
 /* — less motion — */
 @media (prefers-reduced-motion: reduce) {
