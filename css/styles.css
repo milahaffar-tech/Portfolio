@@ -1,5 +1,5 @@
 /* Mila Haffar: eight projects, brown on white. Her M comes together on the first
-   page; every project is in one place on the Work page; each case page keeps its
+   page; case studies are on the Work page and concept work on Breadth; each case page keeps its
    project's accent color, set by data-world on <html>. */
 
 @property --ground { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
@@ -754,12 +754,18 @@ strong { font-weight: 600; }
   .letter-photo::before { width: 64px; height: 18px; top: -9px; }
 }
 
-/* the narrowest phones: the menu still fits on one line */
-@media (max-width: 359px) {
+/* phones: the four menu items still fit on one line with her name */
+@media (max-width: 420px) {
+  .topbar { gap: 12px; }
+  .brand { font-size: 10.5px; letter-spacing: 0.16em; }
+  .topnav { gap: 12px; }
+  .topnav a { font-size: 14.5px; }
+}
+@media (max-width: 374px) {
   .topbar { gap: 10px; }
-  .brand { font-size: 10px; letter-spacing: 0.14em; }
-  .topnav { gap: 10px; }
-  .topnav a { font-size: 14px; }
+  .brand { font-size: 10px; letter-spacing: 0.06em; }
+  .topnav { gap: 9px; }
+  .topnav a { font-size: 13px; }
 }
 
 /* — links and icons turn lime when pointed at, pressed or reached by keyboard — */
