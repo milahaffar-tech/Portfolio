@@ -1,15 +1,9 @@
-/* Mila Haffar — eight projects from her notebook, in velvet.
-   Direction from Mila's portfolio survey (Ember, Oct 2026) and her notes on the
-   first version: golden hour after dark, velvet, film grain and ceramic; her M
-   coming together on the first page; every project in one place on the Work
-   page; each project quietly its own world, never named as one. */
+/* Mila Haffar: eight projects, brown on white. Her M comes together on the first
+   page; every project is in one place on the Work page; each case page keeps its
+   project's accent color, set by data-world on <html>. */
 
-/* — worlds —
-   The page's light is set by data-world on <html>. Case pages set it once;
-   the Work page lends it to whichever project is pointed at. Registered so
-   the light can fade from one project to the next. */
-@property --ground { syntax: '<color>'; inherits: true; initial-value: #241916; }
-@property --deep { syntax: '<color>'; inherits: true; initial-value: #150e0c; }
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --deep { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 @property --accent { syntax: '<color>'; inherits: true; initial-value: #c9a978; }
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #f0e8dd; }
 @property --muted { syntax: '<color>'; inherits: true; initial-value: #d0c4b6; }
@@ -24,11 +18,12 @@
   --paper: #efe6d8;
   --paper-ink: #3a2b25;
 
-  --ink: var(--cream);
-  --muted: #d0c4b6;
+  --ground: #ffffff; --deep: #ffffff;
+  --ink: #3b251b;
+  --muted: #6e574a;
   --lime: #d0f35d; /* the headline's period, the home arrow, and links and icons on hover */
-  --hair: rgb(240 232 221 / 0.14);
-  --hair-strong: rgb(240 232 221 / 0.26);
+  --hair: rgb(59 37 27 / 0.18);
+  --hair-strong: rgb(59 37 27 / 0.32);
 
   --font-voice: 'Playfair Display', Georgia, serif;
   --font-text: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
@@ -48,51 +43,26 @@
   transition: --ground 1.6s var(--ease-light), --deep 1.6s var(--ease-light), --accent 1.2s var(--ease-light),
     --ink 1.6s var(--ease-light), --muted 1.6s var(--ease-light);
 }
-:root.is-switching { transition-duration: 0.8s; }
 
-:root, [data-world="home"] {
-  --ground: #1f140f; --deep: #1f140f; --accent: #c9a978;
-}
-/* The home, Work and About pages: brown on white. The case pages stay dark, in their own colors. */
-:root[data-world="home"], :root[data-world="home"] [data-world="home"] {
-  --ground: #ffffff; --deep: #ffffff; --accent: #8f6238; --ink: #3b251b; --muted: #6e574a;
-  --hair: rgb(59 37 27 / 0.18); --hair-strong: rgb(59 37 27 / 0.32);
-}
-/* MOF: Aegean stone, a family's textiles */
-[data-world="mof"] {
-  --ground: #1d2730; --deep: #10171d; --accent: #d9c7a7;
-}
-/* ReSET Studio: slate, walnut, water */
-[data-world="reset"] {
-  --ground: #232a2d; --deep: #15191b; --accent: #a9b7a8;
+/* Every page is brown on white; each project adds its own accent, deep enough to read as small text */
+:root, [data-world="home"] { --accent: #8f6238; }
+[data-world="mof"] { --accent: #80673b; }       /* Aegean stone */
+[data-world="reset"] {                          /* sage */
+  --accent: #56705a;
   --title-size: clamp(48px, 5.6vw, 92px);
 }
-/* YOCA: strawberry, matcha, chocolate, peach */
-[data-world="yoca"] {
-  --ground: #2d1c17; --deep: #1c110d; --accent: #f0a85e;
-}
-/* IthaCard: Commons brick, TCAT teal, amber */
-[data-world="ithacard"] {
-  --ground: #252220; --deep: #171513; --accent: #e3a53c;
-}
-/* Cornell Botanic Gardens: moss, leaf, late sun */
-[data-world="botanic"] {
-  --ground: #1d251b; --deep: #11170f; --accent: #c99a58;
+[data-world="yoca"] { --accent: #b04f3a; }      /* strawberry */
+[data-world="ithacard"] { --accent: #8f6108; }  /* amber */
+[data-world="botanic"] {                        /* leaf */
+  --accent: #5a7030;
   --title-size: clamp(48px, 5.8vw, 96px);
 }
-/* Studio Kintsu: fired clay, gold in the cracks */
-[data-world="kintsu"] {
-  --ground: #25201e; --deep: #171312; --accent: #d9ae48;
+[data-world="kintsu"] {                         /* gold */
+  --accent: #846410;
   --title-size: clamp(48px, 5.8vw, 96px);
 }
-/* Trotters: dusk on the road, a lit window ahead */
-[data-world="trotters"] {
-  --ground: #1e232b; --deep: #12161c; --accent: #f0b27a;
-}
-/* Sanofi: graphite and a quiet lavender */
-[data-world="sanofi"] {
-  --ground: #22212a; --deep: #15141a; --accent: #b9addf;
-}
+[data-world="trotters"] { --accent: #a45a1f; }  /* dusk orange */
+[data-world="sanofi"] { --accent: #6a55b0; }    /* purple */
 
 /* — base — */
 *, *::before, *::after { box-sizing: border-box; }
@@ -150,24 +120,10 @@ strong { font-weight: 600; }
   font-variation-settings: var(--title-features); font-optical-sizing: auto;
 }
 
-/* — the ground: one flat color per project; the case pages add a fine film grain — */
+/* — the ground: plain white — */
 .atmosphere {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--ground);
-}
-
-.grain {
-  position: fixed; inset: -120px; z-index: 80; pointer-events: none;
-  opacity: 0.075; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.8s steps(4) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-41px, 23px); }
-  50% { transform: translate(19px, -37px); }
-  75% { transform: translate(-13px, 31px); }
-  100% { transform: translate(29px, 9px); }
 }
 
 /* — top bar — */
@@ -175,12 +131,6 @@ strong { font-weight: 600; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 40;
   display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
   padding: 22px var(--gutter) 34px;
-}
-.topbar::before {
-  content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--deep) 94%, transparent) 0%, color-mix(in srgb, var(--deep) 80%, transparent) 55%, transparent 100%);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 .brand { transition: opacity 0.4s; }
 .brand {
@@ -261,7 +211,7 @@ strong { font-weight: 600; }
 }
 .slider-track::-webkit-scrollbar { display: none; }
 .slider-track > li { scroll-snap-align: start; }
-:root[data-world="home"] .slider-track .box { box-shadow: none; }
+:root .slider-track .box { box-shadow: none; }
 .slider-go {
   --s: 56px; position: absolute; top: 6px; margin-top: calc(var(--cover, 300px) / 2 - var(--s) / 2); width: var(--s); height: var(--s);
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
@@ -299,8 +249,8 @@ strong { font-weight: 600; }
 
 /* photographs: one flat layer, the same on both */
 :is([data-world="mof"], [data-world="botanic"]) .banner-photo::after { content: ""; position: absolute; inset: 0; background: rgb(20 13 9 / 0.5); }
-[data-world="mof"] .banner { --focus: 88% 30%; }      /* the arches and the bowl, with water and olives behind the text */
-[data-world="botanic"] .banner { --focus: 62% 50%; }  /* the trellis, flowers and signs */
+[data-world="mof"] .banner { --panel: #1d2730; --focus: 88% 30%; }      /* the arches and the bowl, with water and olives behind the text */
+[data-world="botanic"] .banner { --panel: #1d251b; --focus: 62% 50%; }  /* the trellis, flowers and signs */
 [data-world="ithacard"] .banner { --panel: #5f4130; --focus: 100% 100%; } /* the phone, whole, at the lower right */
 
 /* mockups and drawings, whole */
@@ -387,11 +337,6 @@ strong { font-weight: 600; }
     linear-gradient(rgb(47 138 133 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgb(47 138 133 / 0.09) 1px, transparent 1px) 0 0 / 56px 56px;
 }
-/* gold in the cracks */
-[data-world="kintsu"] .case-hero::before {
-  background: url("../assets/kintsu-cracks.svg") 100% 30% / 1100px auto no-repeat;
-  opacity: 0.16;
-}
 
 /* The cover is a print; pointing at it lets it lean in a little. */
 .box {
@@ -477,7 +422,7 @@ strong { font-weight: 600; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
 .case-cover {
   margin: clamp(48px, 7vw, 96px) var(--gutter) 0; overflow: hidden; position: relative;
-  aspect-ratio: 21 / 9; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9);
+  aspect-ratio: 21 / 9; box-shadow: 0 40px 70px -48px rgb(59 37 27 / 0.5);
 }
 .case-cover img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
 /* a cover shown whole, with its own backdrop color carried out to the sides */
@@ -505,8 +450,8 @@ strong { font-weight: 600; }
 
 /* A photo inside a case study's text, with a short caption */
 .case-photo { margin: 26px 0 6px; max-width: 420px; }
-.case-photo img { width: 100%; height: auto; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
-.case-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--deep); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-photo img { width: 100%; height: auto; box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45), 0 0 0 1px rgb(59 37 27 / 0.1); }
+.case-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--deep); box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45), 0 0 0 1px rgb(59 37 27 / 0.1); }
 .case-photo figcaption { margin-top: 10px; font-size: 14px; font-style: normal; color: var(--muted); }
 .case-photo--wide { max-width: none; }
 .case-photo a { display: block; cursor: zoom-in; }
@@ -516,7 +461,7 @@ strong { font-weight: 600; }
 .case-body .case-callout { clear: both; }
 /* two photos side by side, sharing one caption */
 .case-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 6px; }
-.case-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45), 0 0 0 1px rgb(59 37 27 / 0.1); }
 .case-photos figcaption { grid-column: 1 / -1; margin-top: 2px; font-size: 14px; font-style: normal; color: var(--muted); }
 @media (max-width: 600px) {
   .case-photo--side { float: none; width: min(240px, 70%); margin: 22px 0 6px; }
@@ -565,7 +510,7 @@ strong { font-weight: 600; }
    background color and opens full size */
 .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 2vw, 28px); margin-top: 36px; }
 .case-gallery figure { margin: 0; }
-.case-gallery a { display: block; cursor: zoom-in; background: var(--backdrop); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-gallery a { display: block; cursor: zoom-in; background: var(--backdrop); box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45), 0 0 0 1px rgb(59 37 27 / 0.1); }
 .case-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .case-gallery figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .case-gallery strong { display: block; font-weight: 500; font-size: 18px; color: var(--ink); }
@@ -574,7 +519,7 @@ strong { font-weight: 600; }
   .case-gallery strong { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
 }
 /* who a product is for: each group with its need, all three joined to one vision */
-.case-audience { --lav: #b3a8d6; margin: 36px 0 0; }
+.case-audience { --lav: #6d5ca3; margin: 36px 0 0; }
 .case-audience ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
 .case-audience li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; padding: 24px; border: 1px solid var(--hair-strong); }
 .case-body .case-audience p { margin: 0; }
@@ -605,7 +550,7 @@ strong { font-weight: 600; }
 .case-scope thead th { font-size: 15px; color: var(--muted); }
 .case-scope td:nth-child(2) { color: var(--muted); }
 .case-scope tr > :last-child { background: rgb(179 168 214 / 0.14); }
-.case-scope thead th:last-child { color: #b3a8d6; border-top: 2px solid #b3a8d6; }
+.case-scope thead th:last-child { color: #6d5ca3; border-top: 2px solid #6d5ca3; }
 .case-scope figcaption { margin-top: 14px; font-size: 16px; font-style: normal; color: var(--muted); }
 @media (max-width: 600px) {
   .case-scope table { font-size: 15px; line-height: 1.4; }
@@ -615,7 +560,7 @@ strong { font-weight: 600; }
   .case-scope tbody th { font-size: 16px; }
 }
 /* two measurements as horizontal bars, with one finding beside them */
-.case-bars { --bar: #b3a8d6; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px clamp(28px, 4vw, 56px); align-items: center; margin: 36px 0 0; }
+.case-bars { --bar: #6d5ca3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px clamp(28px, 4vw, 56px); align-items: center; margin: 36px 0 0; }
 .case-bars ul { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
 .case-bars li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 17px; line-height: 1.4; }
 .bar-value { color: var(--muted); }
@@ -666,7 +611,7 @@ strong { font-weight: 600; }
 /* three portrait cards in a row (personas), one under another on phones; each opens full size */
 .case-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 6px; }
 .case-trio a { display: block; cursor: zoom-in; }
-.case-trio img { width: 100%; height: auto; box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-trio img { width: 100%; height: auto; box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45), 0 0 0 1px rgb(59 37 27 / 0.1); }
 @media (max-width: 600px) { .case-trio { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 /* a list that picks up again after a picture */
 .case-photo + .case-list { margin-top: 40px; }
@@ -679,7 +624,7 @@ strong { font-weight: 600; }
   width: min(1180px, calc(100% - 2 * var(--gutter)));
   margin: clamp(56px, 9vw, 110px) auto 0;
 }
-.case-slide a { display: block; overflow: hidden; cursor: zoom-in; box-shadow: 0 60px 100px -60px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.case-slide a { display: block; overflow: hidden; cursor: zoom-in; box-shadow: 0 40px 70px -48px rgb(59 37 27 / 0.5), 0 0 0 1px rgb(59 37 27 / 0.1); }
 .case-slide img { width: 100%; height: auto; }
 /* a slide that is the picture for the step just above it sits closer to that step */
 .case-slide--tight { margin-top: 32px; }
@@ -823,27 +768,31 @@ strong { font-weight: 600; }
 .case-illo { transition: color 0.3s; }
 
 /* On white, lime lettering can't be read, so the lime goes behind the words, like a highlighter. */
-:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a) { transition: background-color 0.3s; box-decoration-break: clone; }
-:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a):is(:hover, :active, :focus-visible),
-:root[data-world="home"] .enter:is(:hover, :active, :focus-visible) span { color: var(--ink); }
-:root[data-world="home"] :is(.brand, .topnav a, .enter, .ps-links a, .footer a):is(:hover, :active, :focus-visible) { background-color: var(--lime); box-shadow: 0 0 0 5px var(--lime); }
-:root[data-world="home"] :is(.work-card, .plate) .work-title { width: fit-content; max-width: calc(100% + 0.36em); padding: 0 0.18em; margin: 0 -0.18em; transition: background-color 0.3s; }
-:root[data-world="home"] :is(.work-card, .plate):is(:hover, :active, :focus-visible) .work-title { color: var(--ink); background-color: var(--lime); }
+:root :is(.brand, .topnav a, .enter, .ps-links a, .footer a, .case-jump a) { transition: background-color 0.3s; box-decoration-break: clone; }
+:root :is(.brand, .topnav a, .enter, .ps-links a, .footer a, .case-jump a):is(:hover, :active, :focus-visible),
+:root .enter:is(:hover, :active, :focus-visible) span,
+:root .case-jump a:is(:hover, :active, :focus-visible)::after { color: var(--ink); }
+:root :is(.brand, .topnav a, .enter, .ps-links a, .footer a, .case-jump a):is(:hover, :active, :focus-visible) { background-color: var(--lime); box-shadow: 0 0 0 5px var(--lime); }
+:root :is(.work-card, .plate) .work-title { width: fit-content; max-width: calc(100% + 0.36em); padding: 0 0.18em; margin: 0 -0.18em; transition: background-color 0.3s; }
+:root :is(.work-card, .plate):is(:hover, :active, :focus-visible) .work-title { color: var(--ink); background-color: var(--lime); }
+/* the project links at the foot of a case study: the whole half is the link, so its title is marked */
+:root .case-foot-title { width: fit-content; transition: background-color 0.3s; padding: 0.04em 0.14em 0.1em; margin: 0 -0.14em; }
+:root .case-foot a:is(:hover, :active, :focus-visible) .label { color: var(--ink); }
+:root .case-foot a:is(:hover, :active, :focus-visible) .case-foot-title { color: var(--ink); background-color: var(--lime); }
+/* the drawings take the darker green of the pen marks */
+:root .case-illo:is(:hover, :active) { color: #7f9022; }
 /* the arrow is brown on a lime circle, for the same reason */
 .prologue-go { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; margin-left: 0; border-radius: 50%; background: var(--lime); }
 .prologue-go svg { height: 30px; stroke: var(--ink); stroke-width: 2; }
 /* the bar at the top: solid brown with cream text */
-:root[data-world="home"] .topbar { --ink: var(--cream); --muted: #d8c9ba; padding-block: 20px; color: var(--ink); background: #3b251b; }
-:root[data-world="home"] .topbar::before { display: none; }
-:root[data-world="home"] .topbar :is(.brand, .topnav a):is(:hover, :active, :focus-visible) { color: var(--lime); background: none; box-shadow: none; }
-/* softer shadows than on the dark pages */
-:root[data-world="home"] .box { box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45); }
-:root[data-world="home"] .letter { box-shadow: 0 30px 60px -36px rgb(59 37 27 / 0.4), 0 0 0 1px rgb(59 37 27 / 0.06); }
+:root .topbar { --ink: var(--cream); --muted: #d8c9ba; padding-block: 20px; color: var(--ink); background: #3b251b; }
+:root .topbar :is(.brand, .topnav a):is(:hover, :active, :focus-visible) { color: var(--lime); background: none; box-shadow: none; }
+:root .box { box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45); }
+:root .letter { box-shadow: 0 30px 60px -36px rgb(59 37 27 / 0.4), 0 0 0 1px rgb(59 37 27 / 0.06); }
 
 /* — less motion — */
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
-  .grain { animation: none; }
   .js [data-reveal], .js .work-page [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
   .enter span, .prologue-go svg, .slider-go, .work-logo img + img { transition: none; }
