@@ -30,8 +30,8 @@
   --hair: rgb(240 232 221 / 0.14);
   --hair-strong: rgb(240 232 221 / 0.26);
 
-  --font-voice: 'Recursive', 'Helvetica Neue', Arial, sans-serif;
-  --font-text: 'Recursive', 'Helvetica Neue', Arial, sans-serif;
+  --font-voice: 'Eczar', Georgia, serif;
+  --font-text: 'Eczar', Georgia, serif;
   --font-label: var(--font-text);
   --title: var(--font-voice);
   --title-weight: 400;
@@ -103,16 +103,16 @@ body {
   font-size-adjust: 0.49;
   font-optical-sizing: auto;
   font-variant-numeric: lining-nums;
-  font-size: 19px; line-height: 1.6; font-weight: 900;
+  font-size: 19px; line-height: 1.6; font-weight: 700;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* one typeface: Recursive regular for headings and project titles, black for text */
+/* one typeface: Eczar regular for headings and project titles, bold for text */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
   font-family: var(--font-voice); font-size-adjust: 0.49;
 }
-/* smaller headings are set larger, so regular still leads the black text below them */
+/* smaller headings are set larger, so regular still leads the bold text below them */
 h3, .work-title, .case-body :is(.aud-name, .shift-title) { font-size-adjust: 0.56; font-weight: 400; }
 p { margin: 0 0 0.9em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
@@ -120,8 +120,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22e
 img { display: block; max-width: 100%; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 em { font-style: normal; }
-strong { font-weight: 900; }
-.case-body strong { color: var(--accent); } /* the text is already black weight, so color marks key words */
+strong { font-weight: 700; }
+.case-body strong { color: var(--accent); } /* the text is already bold, so color marks key words */
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
@@ -140,7 +140,7 @@ strong { font-weight: 900; }
 .label, .brand, .letter h2:not(.label), .case-meta dt, .step-num { font-family: var(--font-label); font-size-adjust: 0.505; }
 .label {
   font-size: 12px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase;
-  font-weight: 900; color: var(--muted); margin: 0;
+  font-weight: 700; color: var(--muted); margin: 0;
 }
 .title {
   font-family: var(--title); font-size-adjust: 0.49; font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
@@ -181,7 +181,7 @@ strong { font-weight: 900; }
 }
 .brand { transition: opacity 0.4s; }
 .brand {
-  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 900;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
   text-decoration: none; white-space: nowrap;
 }
 .topnav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
@@ -299,7 +299,7 @@ strong { font-weight: 900; }
   font-size: 17px; text-decoration: none; color: var(--ink);
   padding-bottom: 6px; border-bottom: 1px solid var(--accent);
 }
-.enter span { transition: translate 0.5s var(--ease-out); color: var(--accent); }
+.enter span { font-family: Arial, sans-serif; font-size-adjust: none; transition: translate 0.5s var(--ease-out); color: var(--accent); }
 .enter:hover span { translate: 6px 0; }
 
 .ps-links { display: flex; justify-content: center; gap: 28px; font-size: 16px; }
@@ -324,9 +324,9 @@ strong { font-weight: 900; }
 }
 .letter .label { color: var(--oxblood); }
 .letter h1 { font-size: clamp(42px, 6vw, 76px); font-weight: 400; letter-spacing: -0.025em; line-height: 1; margin: 18px 0 32px; color: #2c201b; }
-.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 900; color: var(--oxblood); margin: 36px 0 12px; }
+.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--oxblood); margin: 36px 0 12px; }
 .letter p { font-size: 19px; line-height: 1.75; }
-.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 900; }
+.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 700; }
 /* her photo: a print set on the letter, held by a strip of tape */
 .letter-photo {
   float: right; position: relative; width: clamp(140px, 30%, 230px); margin: -6px -4px 22px 28px;
@@ -351,7 +351,7 @@ strong { font-weight: 900; }
 }
 .case-hero > .label { grid-column: 1 / -1; color: var(--accent); }
 .case-title { grid-column: 1 / 9; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; }
-.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 900; }
+.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 700; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
 .case-cover {
   margin: clamp(48px, 7vw, 96px) var(--gutter) 0; overflow: hidden; position: relative;
@@ -369,7 +369,7 @@ strong { font-weight: 900; }
 }
 .case-meta div { padding: 16px 20px 18px 0; }
 .case-meta div + div { border-left: 1px solid var(--hair); padding-left: 20px; }
-.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 900; }
+.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
 .case-meta dd { margin: 0; font-size: 16px; line-height: 1.45; }
 
 .case-section {
@@ -444,7 +444,7 @@ strong { font-weight: 900; }
 .case-gallery a { display: block; cursor: zoom-in; background: var(--backdrop); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .case-gallery figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.case-gallery strong { display: block; font-weight: 900; font-size: 18px; color: var(--ink); }
+.case-gallery strong { display: block; font-weight: 700; font-size: 18px; color: var(--ink); }
 @media (max-width: 600px) {
   .case-gallery figcaption { margin-top: 10px; font-size: 14px; }
   .case-gallery strong { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
@@ -474,7 +474,7 @@ strong { font-weight: 900; }
 /* what was planned beside what was built first, row by row */
 .case-scope { margin: 36px 0 0; }
 .case-scope table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; }
-.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 900; }
+.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 700; }
 .case-scope th:first-child { width: 20%; padding-left: 0; }
 .case-scope td, .case-scope thead th:not(:first-child) { width: 40%; }
 .case-scope tbody th { font-size: 19px; font-style: normal; }
@@ -584,8 +584,8 @@ strong { font-weight: 900; }
 /* whose work a part is: the group's or Mila's own */
 .case-credit { margin: 4px 0 16px; }
 .case-credit span { border-color: var(--accent); color: var(--accent); }
-.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 900; margin-bottom: 28px; }
-.case-lead strong { font-weight: 900; }
+.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 700; margin-bottom: 28px; }
+.case-lead strong { font-weight: 700; }
 .step { margin: 0 0 40px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .step:last-child { margin-bottom: 0; }
 .case-photo + .step { margin-top: 44px; }
@@ -601,7 +601,7 @@ strong { font-weight: 900; }
   border-radius: 50%; background: var(--accent);
 }
 .case-callout {
-  font-style: normal; font-weight: 900; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
+  font-style: normal; font-weight: 700; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
   margin-top: 36px !important; padding: 26px 0 0; border-top: 1px solid var(--accent); color: var(--ink);
 }
 
