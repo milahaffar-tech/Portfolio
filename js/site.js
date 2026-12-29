@@ -18,6 +18,14 @@
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
   document.querySelectorAll('[data-reveal]').forEach((n) => reveal.observe(n));
 
+  // — the top bar: brown at the top of a page, white once it is scrolled —
+  const bar = document.querySelector('.topbar');
+  if (bar) {
+    const paint = () => bar.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', paint, { passive: true });
+    paint();
+  }
+
   // — the featured row: the arrows slide it one screenful at a time —
   document.querySelectorAll('[data-slider]').forEach((slider) => {
     const track = slider.querySelector('.slider-track');
@@ -63,8 +71,8 @@
   if (!window.Mila) return;
 
   // Her four letters stay apart, drifting a little on their own. Pointing at
-  // them (or tapping, on a touch screen) brings them together into her M;
-  // moving away lets them drift apart again.
+  // them (or tapping, on a touch screen) brings them together into her M,
+  // and they stay together until the page is loaded again.
   const heroEl = document.querySelector('[data-mila="hero"]');
   if (!heroEl) return;
   const sign = Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' });
@@ -84,7 +92,6 @@
   const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
   const aim = (to) => { target = to; wake(); };
   heroEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') aim(1); });
-  heroEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') aim(0); });
-  heroEl.addEventListener('click', () => { if (!window.matchMedia('(hover: hover)').matches) aim(target ? 0 : 1); });
+  heroEl.addEventListener('click', () => aim(1));
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(heroEl);
 })();

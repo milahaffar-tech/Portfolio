@@ -794,9 +794,13 @@ strong { font-weight: 600; }
 /* the arrow is brown on a lime circle, for the same reason */
 .prologue-go { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; margin-left: 0; border-radius: 50%; background: var(--lime); }
 .prologue-go svg { height: 30px; stroke: var(--ink); stroke-width: 2; }
-/* the bar at the top: solid brown with cream text */
+/* the bar at the top: solid brown with cream text, turning white with brown text once the page is scrolled */
 :root .topbar { --ink: var(--cream); --muted: #d8c9ba; padding-block: 20px; color: var(--ink); background: #3b251b; }
 :root .topbar :is(.brand, .topnav a):is(:hover, :active, :focus-visible) { color: var(--lime); background: none; box-shadow: none; }
+:root .topbar { transition: background-color 0.35s, box-shadow 0.35s; }
+:root .topbar :is(.brand, .topnav a) { transition: color 0.35s, background-color 0.3s; }
+:root .topbar.is-scrolled { --ink: #3b251b; --muted: #6e574a; background: #fff; box-shadow: 0 1px 0 var(--hair); }
+:root .topbar.is-scrolled :is(.brand, .topnav a):is(:hover, :active, :focus-visible) { color: var(--ink); background: var(--lime); box-shadow: 0 0 0 5px var(--lime); }
 :root .box { box-shadow: 0 30px 50px -36px rgb(59 37 27 / 0.45); }
 :root .letter { box-shadow: 0 30px 60px -36px rgb(59 37 27 / 0.4), 0 0 0 1px rgb(59 37 27 / 0.06); }
 
@@ -805,7 +809,7 @@ strong { font-weight: 600; }
   :root { transition: none; }
   .js [data-reveal], .js .work-page [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
-  .enter span, .prologue-go svg, .slider-go, .work-logo img + img { transition: none; }
+  :root .topbar, :root .topbar :is(.brand, .topnav a), .enter span, .prologue-go svg, .slider-go, .work-logo img + img { transition: none; }
   :is(.banner-photo, .plate-photo) img, :is(.banner, .plate):is(:hover, :focus-visible) :is(.banner-photo, .plate-photo) img { scale: none; transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
