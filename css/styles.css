@@ -238,7 +238,7 @@ strong { font-weight: 600; }
   transition: color 0.3s;
 }
 .work-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 42ch; }
-.work-card .pills { margin: 10px 0 0; }
+.work-card .pills { margin: 10px 0 0; color: #c9a978; } /* the site's gold, not each project's color */
 
 /* Each project's own texture behind its case page's opening, faint and fading at the edges */
 .case-hero { position: relative; isolation: isolate; }
@@ -275,8 +275,10 @@ strong { font-weight: 600; }
   overflow: hidden;
   box-shadow: 0 50px 90px -50px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05);
 }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pills li, .pills span { border: 1px solid var(--hair-strong); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
+/* tags: one line of capitals, with dots between */
+.pills { display: block; font-size: 13px; line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.pills :is(li, span) { display: inline-block; } /* a tag never splits across lines */
+.pills :is(li, span):not(:last-child)::after { content: "·"; margin: 0 0.35em; }
 
 .lid {
   position: absolute; inset: 0; overflow: hidden;
@@ -295,7 +297,6 @@ strong { font-weight: 600; }
 .enter {
   display: inline-flex; align-items: baseline; gap: 12px;
   font-size: 17px; text-decoration: none; color: var(--ink);
-  padding-bottom: 6px; border-bottom: 1px solid var(--accent);
 }
 .enter span { transition: translate 0.5s var(--ease-out); color: var(--accent); }
 .enter:hover span { translate: 6px 0; }
@@ -339,7 +340,6 @@ strong { font-weight: 600; }
 .letter-sign { width: 190px; margin: 34px 0 0 -12px; }
 .letter-sign + .label { margin-top: 2px; }
 .letter-after { width: min(780px, 100%); display: grid; gap: 22px; justify-items: start; }
-.letter-after .pills li { font-size: 14px; }
 
 /* — case studies — */
 .case-hero {
@@ -581,7 +581,6 @@ strong { font-weight: 600; }
 .case-body p, .case-body li { font-size: 19px; line-height: 1.7; }
 /* whose work a part is: the group's or Mila's own */
 .case-credit { margin: 4px 0 16px; }
-.case-credit span { border-color: var(--accent); color: var(--accent); }
 .case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 300; margin-bottom: 28px; }
 .case-lead strong { font-weight: 500; }
 .step { margin: 0 0 40px; padding-top: 28px; border-top: 1px solid var(--hair); }
