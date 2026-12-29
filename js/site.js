@@ -71,13 +71,20 @@
   if (!window.Mila) return;
 
   // Her four letters stay apart and still. The first
-  // scroll brings them together into her M, and they stay together until the
-  // page is loaded again.
+  // scroll brings them together into her M, and they stay together, also on
+  // the way back from another page of the site. They start apart
+  // again only for someone arriving at the site, or reloading the page.
   const heroEl = document.querySelector('[data-mila="hero"]');
   if (!heroEl) return;
   const sign = Mila.create(heroEl, { crop: 'wide', float: 0, tone: 'brown' });
   const MS = 850;
-  let p = 0, target = 0, last = 0, frame = 0, visible = true;
+  const KEY = 'mila-joined';
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const remember = () => { try { sessionStorage.setItem(KEY, '1'); } catch { /* storage is off: she joins again next time */ } };
+  const how = performance.getEntriesByType('navigation')[0]?.type;
+  const fromHere = document.referrer.startsWith(location.origin + '/');
+  const joined = seen() && (how === 'back_forward' || (how !== 'reload' && fromHere));
+  let p = joined ? 1 : 0, target = p, last = 0, frame = 0, visible = true;
   const draw = (now) => sign.set(p, { spread: 1.6, time: reduce ? 0 : now, gesture: 'gather' });
   const tick = (now) => {
     frame = 0;
@@ -93,11 +100,14 @@
   const join = () => {
     if (window.scrollY < 4) return;
     target = 1;
+    remember();
     window.removeEventListener('scroll', join);
     wake();
   };
-  window.addEventListener('scroll', join, { passive: true });
-  join();
+  if (!joined) {
+    window.addEventListener('scroll', join, { passive: true });
+    join();
+  }
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     // scrolled past before they finished: have them joined on the way back
