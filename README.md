@@ -21,7 +21,7 @@ From Mila's portfolio direction survey (Ember, October 2026) and her notes on ea
 - `breadth.html`: the three concept and creative projects.
 - `about.html`: "About me", set as a letter with her photo taped on, and signed.
 - There is no contact page; the nav is Work, Breadth and About me, in medium-weight capitals, and her name links to the homepage. Every page's footer links to her Cornell email and LinkedIn.
-- `work/*.html`: one page per project (brief, process, solution), numbered I to VIII (Matter of Form, Cornell Botanic Gardens, IthaCard, Trotters, Sanofi, then the concept work). Sanofi is a placeholder (cover, title and "This case study is being written.") until Mila sends its content. Each takes its project's world and links to the projects on either side, by title only; the first links back to the Work page and the last to Breadth.
+- `work/*.html`: one page per project (brief, process, solution), numbered I to VIII (Matter of Form, Cornell Botanic Gardens, IthaCard, Trotters, Sanofi, then the concept work). On Sanofi's page a line under each section's label says whether the part is team or individual work, and dashed boxes (`case-ph`) and dashes (`case-stats`) hold the places of pictures and figures still to come. Each takes its project's world and links to the projects on either side, by title only; the first links back to the Work page and the last to Breadth.
 
 ## Files
 

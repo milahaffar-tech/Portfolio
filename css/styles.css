@@ -698,6 +698,53 @@ strong { font-weight: 600; }
 .case-section[id] { scroll-margin-top: 10px; }
 @media (max-width: 960px) { .case-section[id] { scroll-margin-top: 48px; } }
 /* a long case study with less space between its parts */
+/* Sanofi: whose work each part is, the strategic approach set larger than the rest,
+   and aligned columns under Sanofi's purple. Boxes stand in for pictures still to come. */
+.case-sanofi { --purple: #7a00e6; }
+.case-sub.case-tag { font-family: var(--font-voice); font-weight: 400; margin-top: 28px; }
+.case-intro { grid-column: 1 / 8; margin: 14px 0 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
+.case-meta .meta-skills { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
+.case-by { display: block; margin-top: 8px; font-family: var(--font-text); font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.case-h { margin: 0 0 18px; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; }
+.approach { row-gap: clamp(40px, 5vw, 72px); }
+.approach-title { grid-column: 1 / -1; margin: 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; }
+.approach-title .case-by { margin-top: 18px; font-size: 16px; }
+.approach-step { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: 28px; border-top: 1px solid var(--hair-strong); }
+.approach-step h3 { grid-column: 1 / 6; margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; }
+.approach-text { grid-column: 6 / 13; max-width: 66ch; font-size: 19px; line-height: 1.7; }
+.approach-text > :first-child { margin-top: 0; }
+.approach-text > :last-child { margin-bottom: 0; }
+.case-ph { grid-column: 1 / -1; margin: 0; }
+.case-ph--offset { grid-column: 6 / 13; }
+.case-section > .case-ph--main { margin-top: 0; }
+.ph-box { display: grid; place-content: center; justify-items: center; gap: 6px; padding: 16px; aspect-ratio: var(--ratio); border: 1px dashed color-mix(in srgb, var(--purple) 55%, transparent); font-size: 16px; line-height: 1.4; text-align: center; }
+.ph-box span { font-size: 14px; color: var(--muted); }
+.case-ph figcaption, .case-stats figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.case-section > :is(.case-body + .case-ph, .case-floors) { margin-top: clamp(32px, 4vw, 56px); }
+.case-floors .case-ph { grid-column: auto; }
+.case-floors { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+.case-body .case-stats, .case-body .case-cols { margin: clamp(32px, 4vw, 52px) 0; }
+.case-stats ul, .case-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); padding: 0; list-style: none; }
+.case-stats ul { margin: 0; }
+.case-body .case-stats li { padding-top: 18px; border-top: 1px solid var(--hair-strong); font-size: 17px; line-height: 1.5; }
+.case-stats span { display: block; margin-bottom: 10px; font-family: var(--font-voice); font-size: clamp(52px, 6vw, 88px); line-height: 1; color: var(--purple); }
+.case-cols > li { padding-top: 18px; border-top: 2px solid var(--purple); }
+.case-cols h3 { margin: 0 0 16px; font-size: 25px; line-height: 1.25; }
+.case-cols h3 span { display: block; margin-bottom: 6px; font-family: var(--font-text); font-size: 14px; font-weight: 400; color: var(--purple); }
+.case-body .case-cols p { margin: 0; font-size: 17px; line-height: 1.55; }
+.case-cols ul { margin: 0; padding: 0; list-style: none; }
+.case-body .case-cols ul li { padding: 11px 0; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.5; }
+.case-body .case-cols:last-child { margin-bottom: 0; }
+.case-body .case-rename { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin: 30px 0; font-family: var(--font-voice); font-size: clamp(30px, 4vw, 54px); line-height: 1.2; }
+.case-rename s { color: var(--muted); text-decoration-thickness: 1px; }
+.case-rename span { color: var(--purple); }
+@media (max-width: 960px) {
+  .approach-step { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .approach-step > * { grid-column: 1; }
+}
+@media (max-width: 700px) {
+  .case-stats ul, .case-cols, .case-floors { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
 .case--tight .case-hero { padding-top: 124px; }
 .case--tight .case-cover { margin-top: clamp(36px, 4.5vw, 64px); }
 .case--tight .case-section { padding-top: clamp(44px, 5.4vw, 78px); }
