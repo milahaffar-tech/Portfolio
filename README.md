@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-One Google Font on every page: Space Grotesk. Regular (400) is for headings and project titles (`--font-voice`); bold (700) is for all other text (`--font-text`). Key words in the case studies use the project's accent color, since the text around them is already bold.
+Two Google Fonts on every page. Playfair Display (`--font-voice`) is for headings and project titles. Unbounded (`--font-text`) is for all other text: light (300), with 400 for small labels and 500 for key words. Unbounded is a wide face, so `font-size-adjust` in `css/styles.css` sets it smaller than the listed sizes.
 
 ## Preview locally
 
