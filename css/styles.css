@@ -30,7 +30,7 @@
   --hair-strong: rgb(240 232 221 / 0.26);
 
   --font-voice: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-text: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Urbanist', 'Helvetica Neue', Arial, sans-serif;
   --font-label: var(--font-text);
   --title: var(--font-voice);
   --title-weight: 400;
@@ -50,7 +50,7 @@
 :root.is-switching { transition-duration: 0.8s; }
 
 :root, [data-world="home"] {
-  --ground: #241916; --deep: #150e0c; --accent: #c9a978;
+  --ground: #2f1f18; --deep: #2f1f18; --accent: #c9a978;
 }
 /* MOF: Aegean stone, a family's textiles */
 [data-world="mof"] {
@@ -106,8 +106,8 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-text);
-  /* Inter's lowercase is taller than Newsreader's; this sets it a little smaller at
-     the same font size, so the sizes below hold for both faces */
+  /* holds the height of the lowercase steady, so the sizes below look the same if
+     the text face changes or a fallback is shown */
   font-size-adjust: 0.505;
   font-optical-sizing: auto;
   font-size: 19px; line-height: 1.6; font-weight: 400;
@@ -115,7 +115,7 @@ body {
   overflow-x: clip;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* headers keep Newsreader; everything else is Inter */
+/* headers keep Newsreader; everything else is Urbanist */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
   font-family: var(--font-voice); font-size-adjust: none;
 }
@@ -151,7 +151,7 @@ strong { font-weight: 600; }
   font-variation-settings: var(--title-features); font-optical-sizing: auto;
 }
 
-/* — the ground: one flat color per project, under a fine film grain — */
+/* — the ground: one flat color per project; the case pages add a fine film grain — */
 .atmosphere {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--ground);
@@ -206,23 +206,23 @@ strong { font-weight: 600; }
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
   align-content: start;
 }
-.prologue-label { grid-column: 1 / -1; text-align: center; }
 .mila { position: relative; width: 100%; overflow: hidden; }
 .mila-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .mila-stage svg { position: absolute; inset: 0; overflow: visible; }
-.mila--hero { grid-column: 1 / -1; width: min(100%, 400px); margin: 12px auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
+.mila--hero { grid-column: 1 / -1; width: min(100%, 700px); margin: 0 auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
 .prologue-title {
-  grid-column: 1 / 8; grid-row: 3; align-self: start;
+  grid-column: 1 / 8; grid-row: 2; align-self: start;
   font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; line-height: 1.04; letter-spacing: -0.024em;
 }
 .prologue-title em { color: var(--accent); font-weight: 300; }
-.prologue-note { grid-column: 9 / 13; grid-row: 3 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: var(--muted); }
 .prologue-note .salutation { font-style: italic; color: var(--ink); font-size: 21px; margin-bottom: 0.5em; }
-.prologue-note .motto { font-style: italic; color: var(--accent); font-size: 19px; margin-top: 1em; }
-.prologue-go { grid-column: 1 / 8; grid-row: 4; justify-self: start; align-self: start; margin-top: clamp(28px, 4vw, 44px); font-size: 19px; }
+.prologue-go { grid-column: 1 / 8; grid-row: 3; justify-self: start; align-self: start; margin: clamp(20px, 3vw, 36px) 0 0 -10px; padding: 8px 10px; }
+.prologue-go svg { display: block; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.5s var(--ease-out); }
+.prologue-go:hover svg { translate: 0 6px; }
 
 /* three featured projects, the same cards as the Work page */
-.featured { padding: 0 var(--gutter) clamp(72px, 10vw, 128px); }
+.featured { scroll-margin-top: 48px; padding: 0 var(--gutter) clamp(72px, 10vw, 128px); }
 .featured-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
   padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair);
@@ -672,13 +672,12 @@ strong { font-weight: 600; }
   body { font-size: 18px; }
   .topbar { padding-top: 16px; }
   .brand { font-size: 11px; letter-spacing: 0.22em; }
-  .prologue-label { letter-spacing: 0.16em; text-wrap: balance; }
   .topnav { gap: 14px; }
   .topnav a { font-size: 15px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
-  .mila--hero { width: 62%; margin: 8px auto 24px; }
+  .mila--hero { width: 100%; margin: 0 auto 24px; }
   .prologue-title { font-size: 34px; }
   .featured-head { margin-bottom: 28px; }
   .work-page { padding-top: 112px; }
@@ -706,7 +705,7 @@ strong { font-weight: 600; }
   .grain { animation: none; }
   .js [data-reveal] { opacity: 1; translate: none; transition: none; }
   .lid, :is(.work-card:hover, .work-card:focus-visible) .lid { scale: none; transition: none; }
-  .enter span { transition: none; }
+  .enter span, .prologue-go svg { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

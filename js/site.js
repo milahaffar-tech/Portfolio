@@ -1,7 +1,7 @@
 // Shared by every page. Pieces fade in as they reach the screen.
 //
-// Wherever project cards appear (the Work page and the homepage's featured
-// work), each project keeps its own light: pointing at a card lends the page
+// On the Work page, each project keeps its own light (the homepage stays one
+// solid brown): pointing at a card lends the page
 // that project's colors for a moment. Nothing names it; the color just changes. On case pages, the drawing beside each section
 // draws itself in. On the homepage, Mila's four handwritten letters start
 // apart and come together into her M as soon as the page opens.
@@ -22,7 +22,7 @@
 
   // — the light: pointing at a project lends the page its world —
   const pageWorld = root.dataset.world;
-  document.querySelectorAll('.work-item[data-world]').forEach((item) => {
+  document.querySelectorAll('.work-page .work-item[data-world]').forEach((item) => {
     const on = () => { root.dataset.world = item.dataset.world; };
     const off = () => { root.dataset.world = pageWorld; };
     item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
@@ -51,8 +51,8 @@
   // together into her M and rest there. Starts once at least half of el is
   // on screen.
   const GATHER = [
-    { hold: 400 },            // M, i, L, A, apart
-    { to: 1, ms: 1600 },      // they come together into her M
+    { hold: 150 },            // M, i, L, A, apart
+    { to: 1, ms: 850 },       // they come together into her M
   ];
   function gather(el, sign, { spread = 1, steps = GATHER } = {}) {
     if (reduce) { sign.set(1, { spread }); return; }
