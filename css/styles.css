@@ -34,7 +34,7 @@
   --font-text: 'Syne', 'Helvetica Neue', Arial, sans-serif;
   --font-label: var(--font-text);
   --title: var(--font-voice);
-  --title-weight: 400;
+  --title-weight: 800;
   --title-tracking: -0.01em;
   --title-size: clamp(56px, 7vw, 112px);
   --title-features: normal;
@@ -98,30 +98,29 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-text);
-  /* Syne ExtraBold is very wide: this sets it smaller than the sizes below, here for text
-     and again for headings */
-  font-size-adjust: 0.44;
+  /* sizes text by the height of its lowercase, so the sizes below hold if a fallback
+     is shown; headings have a lower value because the extrabold is very wide */
+  font-size-adjust: 0.505;
   font-optical-sizing: auto;
   font-variant-numeric: lining-nums;
-  font-size: 19px; line-height: 1.6; font-weight: 800;
+  font-size: 19px; line-height: 1.6; font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* one typeface: Syne regular for headings and project titles, extrabold for text */
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.1; text-wrap: balance; }
+/* one typeface: Syne extrabold for headings and project titles, regular for text */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
-  font-family: var(--font-voice); font-size-adjust: 0.47;
+  font-family: var(--font-voice); font-size-adjust: 0.32;
 }
-/* smaller headings are set larger, so regular still leads the extrabold text below them */
-h3, .work-title, .case-body :is(.aud-name, .shift-title) { font-size-adjust: 0.56; font-weight: 400; }
+/* smaller headings, set a little larger against the text below them */
+h3, .work-title, .case-body :is(.aud-name, .shift-title) { font-size-adjust: 0.355; font-weight: 800; }
 p { margin: 0 0 0.9em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 img { display: block; max-width: 100%; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 em { font-style: normal; }
-strong { font-weight: 800; color: var(--ink); }
-.case-body strong { color: var(--accent); } /* the text is already extrabold, so color marks key words */
+strong { font-weight: 700; }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
@@ -140,10 +139,10 @@ strong { font-weight: 800; color: var(--ink); }
 .label, .brand, .letter h2:not(.label), .case-meta dt, .step-num { font-family: var(--font-label); font-size-adjust: 0.505; }
 .label {
   font-size: 12px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase;
-  font-weight: 800; color: var(--muted); margin: 0;
+  font-weight: 600; color: var(--muted); margin: 0;
 }
 .title {
-  font-family: var(--title); font-size-adjust: 0.47; font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
+  font-family: var(--title); font-size-adjust: 0.32; font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
   font-variation-settings: var(--title-features); font-optical-sizing: auto;
 }
 
@@ -181,7 +180,7 @@ strong { font-weight: 800; color: var(--ink); }
 }
 .brand { transition: opacity 0.4s; }
 .brand {
-  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
   text-decoration: none; white-space: nowrap;
 }
 .topnav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
@@ -235,7 +234,7 @@ strong { font-weight: 800; color: var(--ink); }
 .work-card:focus-visible { outline-offset: 10px; }
 /* every card title in the same face, the site's own voice */
 .work-title {
-  font-family: var(--font-voice); font-weight: 400; letter-spacing: -0.01em; font-variation-settings: normal;
+  font-family: var(--font-voice); font-weight: 800; letter-spacing: -0.01em; font-variation-settings: normal;
   font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--ink); text-wrap: balance;
   transition: color 0.3s;
 }
@@ -323,10 +322,10 @@ strong { font-weight: 800; color: var(--ink); }
   box-shadow: 0 60px 90px -50px rgb(0 0 0 / 0.85), 0 1px 0 rgb(255 255 255 / 0.5) inset;
 }
 .letter .label { color: var(--oxblood); }
-.letter h1 { font-size: clamp(42px, 6vw, 76px); font-weight: 400; letter-spacing: -0.025em; line-height: 1; margin: 18px 0 32px; color: #2c201b; }
-.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--oxblood); margin: 36px 0 12px; }
+.letter h1 { font-size: clamp(42px, 6vw, 76px); font-weight: 800; letter-spacing: -0.025em; line-height: 1; margin: 18px 0 32px; color: #2c201b; }
+.letter h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--oxblood); margin: 36px 0 12px; }
 .letter p { font-size: 19px; line-height: 1.75; }
-.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 800; }
+.letter .lede { font-size: clamp(21px, 2.2vw, 25px); line-height: 1.55; font-weight: 400; }
 /* her photo: a print set on the letter, held by a strip of tape */
 .letter-photo {
   float: right; position: relative; width: clamp(140px, 30%, 230px); margin: -6px -4px 22px 28px;
@@ -351,7 +350,7 @@ strong { font-weight: 800; color: var(--ink); }
 }
 .case-hero > .label { grid-column: 1 / -1; color: var(--accent); }
 .case-title { grid-column: 1 / 9; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; }
-.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 800; }
+.case-sub { grid-column: 1 / 9; margin: 0; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.45; font-weight: 400; }
 .case-title--long { font-size: clamp(52px, 8vw, 128px); }
 .case-cover {
   margin: clamp(48px, 7vw, 96px) var(--gutter) 0; overflow: hidden; position: relative;
@@ -369,7 +368,7 @@ strong { font-weight: 800; color: var(--ink); }
 }
 .case-meta div { padding: 16px 20px 18px 0; }
 .case-meta div + div { border-left: 1px solid var(--hair); padding-left: 20px; }
-.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 800; }
+.case-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
 .case-meta dd { margin: 0; font-size: 16px; line-height: 1.45; }
 
 .case-section {
@@ -444,7 +443,7 @@ strong { font-weight: 800; color: var(--ink); }
 .case-gallery a { display: block; cursor: zoom-in; background: var(--backdrop); box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.05); }
 .case-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .case-gallery figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.case-gallery strong { display: block; font-weight: 800; font-size: 18px; color: var(--ink); }
+.case-gallery strong { display: block; font-weight: 700; font-size: 18px; color: var(--ink); }
 @media (max-width: 600px) {
   .case-gallery figcaption { margin-top: 10px; font-size: 14px; }
   .case-gallery strong { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
@@ -474,7 +473,7 @@ strong { font-weight: 800; color: var(--ink); }
 /* what was planned beside what was built first, row by row */
 .case-scope { margin: 36px 0 0; }
 .case-scope table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; }
-.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 800; }
+.case-scope th, .case-scope td { padding: 16px 20px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
 .case-scope th:first-child { width: 20%; padding-left: 0; }
 .case-scope td, .case-scope thead th:not(:first-child) { width: 40%; }
 .case-scope tbody th { font-size: 19px; font-style: normal; }
@@ -487,7 +486,7 @@ strong { font-weight: 800; color: var(--ink); }
   .case-scope table { font-size: 15px; line-height: 1.4; }
   .case-scope th, .case-scope td { padding: 12px 8px; }
   /* two columns, with each area's name on its own line above */
-  .case-scope :is(th, td) { width: auto !important; min-width: 0; padding: 10px 12px; font-size: 14px; }
+  .case-scope :is(th, td) { width: auto !important; min-width: 0; padding: 10px 12px; font-size: 15px; }
   .case-scope tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .case-scope table, .case-scope thead, .case-scope tbody { display: block; }
   .case-scope thead th:first-child { display: none; }
@@ -503,7 +502,7 @@ strong { font-weight: 800; color: var(--ink); }
 .bar { grid-column: 1 / -1; height: 14px; width: var(--w); background: var(--bar); }
 .bar-before .bar { opacity: 0.45; }
 .case-body .bar-stat { margin: 0; max-width: 13em; font-size: 16px; line-height: 1.4; color: var(--muted); }
-.bar-stat span { display: block; font-size: clamp(48px, 5vw, 68px); line-height: 1; font-weight: 400; color: var(--bar); }
+.bar-stat span { display: block; font-size: clamp(48px, 5vw, 68px); line-height: 1; font-weight: 800; color: var(--bar); }
 .case-bars figcaption { grid-column: 1 / -1; font-size: 15px; font-style: normal; color: var(--muted); }
 .case-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); }
 .case-specs dt { margin-bottom: 4px; font-size: 15px; color: var(--muted); }
@@ -589,8 +588,8 @@ strong { font-weight: 800; color: var(--ink); }
 /* whose work a part is: the group's or Mila's own */
 .case-credit { margin: 4px 0 16px; }
 .case-credit span { border-color: var(--accent); color: var(--accent); }
-.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 800; margin-bottom: 28px; }
-.case-lead strong { font-weight: 800; }
+.case-lead { font-size: clamp(22px, 2.3vw, 29px) !important; line-height: 1.45 !important; font-weight: 400; margin-bottom: 28px; }
+.case-lead strong { font-weight: 700; }
 .step { margin: 0 0 40px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .step:last-child { margin-bottom: 0; }
 .case-photo + .step { margin-top: 44px; }
@@ -606,7 +605,7 @@ strong { font-weight: 800; color: var(--ink); }
   border-radius: 50%; background: var(--accent);
 }
 .case-callout {
-  font-style: normal; font-weight: 800; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
+  font-style: normal; font-weight: 400; font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.4 !important;
   margin-top: 36px !important; padding: 26px 0 0; border-top: 1px solid var(--accent); color: var(--ink);
 }
 
@@ -667,9 +666,9 @@ strong { font-weight: 800; color: var(--ink); }
 @media (max-width: 600px) {
   body { font-size: 18px; }
   .topbar { padding-top: 16px; }
-  .brand { font-size: 10.5px; letter-spacing: 0.05em; }
-  .topnav { gap: 12px; }
-  .topnav a { font-size: 13.5px; }
+  .brand { font-size: 11px; letter-spacing: 0.1em; }
+  .topnav { gap: 14px; }
+  .topnav a { font-size: 15px; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
@@ -687,26 +686,13 @@ strong { font-weight: 800; color: var(--ink); }
   .letter-photo::before { width: 64px; height: 18px; top: -9px; }
 }
 
-@media (max-width: 420px) {
-  .brand { font-size: 9.5px; }
-  .topnav { gap: 10px; }
-  .topnav a { font-size: 13px; }
-  .shift-panel { padding: 16px; }
-  .shift-source, .shift-trips li { padding: 10px; }
-  .shift-trips { gap: 8px; }
-  .shift-pref { padding: 2px 7px; font-size: 11px; }
-  .case-scope :is(th, td) { font-size: 13px; }
-  .case-gallery strong { font-size: 13px; }
-}
 /* the narrowest phones: the menu still fits on one line */
 @media (max-width: 359px) {
-  .topbar { gap: 8px; }
-  .case-scope :is(th, td) { padding-inline: 8px; font-size: 11.5px; }
-  .case-gallery strong { font-size: 11px; }
-  .case-gallery figcaption { overflow-wrap: anywhere; }
-  .brand { font-size: 9px; letter-spacing: 0.02em; }
-  .topnav { gap: 9px; }
-  .topnav a { font-size: 12px; }
+  .title, .case-foot-title { font-size-adjust: 0.27; }
+  .topbar { gap: 10px; }
+  .brand { font-size: 10px; letter-spacing: 0.08em; }
+  .topnav { gap: 10px; }
+  .topnav a { font-size: 14px; }
 }
 
 /* — links and icons turn lime when pointed at, pressed or reached by keyboard — */
