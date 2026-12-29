@@ -35,7 +35,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-Google Fonts. Newsreader is the face for headers (`--font-voice`) and Manrope is the face for all other text (`--font-text`); anything that used to be italic (sub-headings, menu, captions, and the whole homepage headline) is upright Montserrat (`--font-accent`). On the case pages, each project's title has its own face, loaded only for the letters it uses (the Work page sets every title in Newsreader): Bodoni Moda (Matter of Form), Marcellus (ReSET Studio), Fraunces (Cornell Food Hackathon 2025), DM Sans (IthaCard), Cormorant Garamond (Botanic Gardens), Shippori Mincho (Studio Kintsu), Bricolage Grotesque (Trotters), IBM Plex Sans (Sanofi).
+Google Fonts, the same two on every page. Playfair Display (`--font-voice`) is the face for headlines, sub-headings and project titles; Montserrat (`--font-text`) is the face for all other text.
 
 ## Preview locally
 
