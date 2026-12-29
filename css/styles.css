@@ -30,7 +30,7 @@
   --hair-strong: rgb(240 232 221 / 0.26);
 
   --font-voice: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-text: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --font-accent: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --font-label: var(--font-text);
   --title: var(--font-voice);
@@ -111,13 +111,12 @@ body {
      the text face changes or a fallback is shown */
   font-size-adjust: 0.505;
   font-optical-sizing: auto;
-  font-variant-numeric: lining-nums; /* Syne's default figures drop to lowercase height */
   font-size: 19px; line-height: 1.6; font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* headers keep Newsreader, except the homepage headline; other text is Syne; emphasis, sub-headings, links and
+/* headers keep Newsreader, except the homepage headline; other text is Manrope; emphasis, sub-headings, links and
    captions, once italic, are upright Montserrat (--font-accent) */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
   font-family: var(--font-voice); font-size-adjust: none;
