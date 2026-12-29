@@ -33,7 +33,7 @@ Motion respects `prefers-reduced-motion`: no moving grain, covers stay still on 
 
 ## Type
 
-Google Fonts. Newsreader is the voice for all text. On the case pages, each project's title has its own face, loaded only for the letters it uses (the Work page sets every title in Newsreader): Bodoni Moda (Matter of Form), Marcellus (ReSET Studio), Fraunces (Cornell Food Hackathon 2025), DM Sans (IthaCard), Cormorant Garamond (Botanic Gardens), Shippori Mincho (Studio Kintsu), Bricolage Grotesque (Trotters), IBM Plex Sans (Sanofi).
+Google Fonts. Newsreader is the face for headers (`--font-voice`) and Inter, a neo-grotesque, is the face for all other text (`--font-text`). On the case pages, each project's title has its own face, loaded only for the letters it uses (the Work page sets every title in Newsreader): Bodoni Moda (Matter of Form), Marcellus (ReSET Studio), Fraunces (Cornell Food Hackathon 2025), DM Sans (IthaCard), Cormorant Garamond (Botanic Gardens), Shippori Mincho (Studio Kintsu), Bricolage Grotesque (Trotters), IBM Plex Sans (Sanofi).
 
 ## Preview locally
 
