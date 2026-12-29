@@ -116,7 +116,7 @@ body {
   overflow-x: clip;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-/* headers keep Newsreader; other text is Urbanist; emphasis, sub-headings, links and
+/* headers keep Newsreader, except the homepage headline; other text is Urbanist; emphasis, sub-headings, links and
    captions, once italic, are upright Montserrat (--font-accent) */
 h1, h2:not(.label), h3, .work-title, .case-foot-title, .case-body :is(.aud-name, .shift-title), .bar-stat span {
   font-family: var(--font-voice); font-size-adjust: none;
@@ -214,9 +214,10 @@ strong { font-weight: 600; }
 .mila--hero { grid-column: 1 / -1; width: min(100%, 700px); margin: 0 auto clamp(24px, 4vw, 48px); aspect-ratio: 1680 / 775; }
 .prologue-title {
   grid-column: 1 / 8; grid-row: 2; align-self: start;
-  font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; line-height: 1.04; letter-spacing: -0.024em;
+  font-family: var(--font-accent); font-size-adjust: 0.46;
+  font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; line-height: 1.08; letter-spacing: -0.035em;
 }
-.prologue-title em { color: var(--accent); font-weight: 300; font-size-adjust: 0.46; letter-spacing: -0.035em; }
+.prologue-title em { color: var(--accent); }
 .prologue-note { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; font-size: 17px; line-height: 1.55; color: var(--muted); }
 .prologue-note .salutation { font-family: var(--font-accent); font-style: normal; color: var(--ink); font-size: 21px; margin-bottom: 0.5em; }
 .prologue-go { grid-column: 1 / 8; grid-row: 3; justify-self: start; align-self: start; margin: clamp(20px, 3vw, 36px) 0 0 -10px; padding: 8px 10px; }
