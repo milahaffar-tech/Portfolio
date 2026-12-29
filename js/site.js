@@ -70,12 +70,12 @@
   // — the M —
   if (!window.Mila) return;
 
-  // Her four letters stay apart, drifting a little on their own. The first
+  // Her four letters stay apart and still. The first
   // scroll brings them together into her M, and they stay together until the
   // page is loaded again.
   const heroEl = document.querySelector('[data-mila="hero"]');
   if (!heroEl) return;
-  const sign = Mila.create(heroEl, { crop: 'wide', float: 16, tone: 'brown' });
+  const sign = Mila.create(heroEl, { crop: 'wide', float: 0, tone: 'brown' });
   const MS = 850;
   let p = 0, target = 0, last = 0, frame = 0, visible = true;
   const draw = (now) => sign.set(p, { spread: 1.6, time: reduce ? 0 : now, gesture: 'gather' });
@@ -85,8 +85,8 @@
     last = now;
     p = reduce ? target : clamp01(p + Math.sign(target - p) * Math.min(step, Math.abs(target - p)));
     draw(now);
-    // joined, off screen or with less motion there is nothing left to move
-    if (visible && !(p === target && (reduce || p === 1))) frame = requestAnimationFrame(tick);
+    // between gestures, or off screen, there is nothing to move
+    if (visible && p !== target) frame = requestAnimationFrame(tick);
     else last = 0;
   };
   const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
