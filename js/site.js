@@ -1,5 +1,5 @@
 // Shared by every page. Pieces fade in as they reach the screen; on the Work
-// page they only slide up slightly and are never hidden.
+// page they rise into place from below without fading.
 //
 // On case pages, the drawing beside each section draws itself in. On the homepage, Mila's four handwritten letters start
 // apart and come together into her M as soon as the page opens.

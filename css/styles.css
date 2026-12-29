@@ -243,7 +243,7 @@ strong { font-weight: 600; }
 /* — the Work page: the case studies as full-width banners, the last two side by side at the same
    size, all with the text at the top left. Photographs run edge to edge under one flat dark layer;
    mockups and drawings are shown whole on a plain color, beside the text. — */
-.banner-grid { --banner-h: clamp(400px, 35vw, 600px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+.banner-grid { --banner-h: clamp(280px, 20vw, 360px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
 .banner-full { grid-column: 1 / -1; }
 .banner {
   position: relative; isolation: isolate; overflow: hidden; display: block; height: 100%; min-height: var(--banner-h);
@@ -255,7 +255,7 @@ strong { font-weight: 600; }
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%);
   transition: scale 0.4s ease-out;
 }
-.banner-text { padding: clamp(24px, 3.6vw, 52px); max-width: 560px; }
+.banner-text { padding: clamp(24px, 2.9vw, 48px); max-width: 560px; }
 .work-page .work-title { font-size: clamp(28px, 2.7vw, 40px); }
 .banner .work-desc { margin-top: 12px; max-width: 32ch; font-size: 17px; color: var(--ink); }
 .skills { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.65; color: var(--ink); text-wrap: balance; }
@@ -264,12 +264,15 @@ strong { font-weight: 600; }
 
 /* photographs: one flat layer, the same on both */
 :is([data-world="mof"], [data-world="botanic"]) .banner-photo::after { content: ""; position: absolute; inset: 0; background: rgb(20 13 9 / 0.5); }
-[data-world="mof"] .banner { --focus: 88% 50%; }      /* the arches and the bowl, with water and olives behind the text */
+[data-world="mof"] .banner { --focus: 88% 30%; }      /* the arches and the bowl, with water and olives behind the text */
 [data-world="botanic"] .banner { --focus: 62% 50%; }  /* the trellis, flowers and signs */
 [data-world="ithacard"] .banner { --panel: #5f4130; --focus: 100% 100%; } /* the phone, whole, at the lower right */
 
 /* mockups and drawings, whole */
-[data-world="trotters"] .banner { --panel: #3a3249; }
+[data-world="trotters"] .banner { --panel: #f1eaf7; --ink: #2b2340; } /* the app's own lilac, so its text is dark */
+/* green lettering would vanish on lilac, so here the green goes behind the title */
+[data-world="trotters"] .work-title { padding: 0 0.18em; margin: 0 -0.18em; width: fit-content; transition: background-color 0.3s; }
+.work-page [data-world="trotters"] .banner:is(:hover, :active, :focus-visible) .work-title { color: var(--ink); background-color: var(--lime); }
 [data-world="sanofi"] .banner { --panel: #26262e; }
 .banner--mockup .banner-text { max-width: 43%; }
 .banner--mockup .banner-photo img { position: absolute; width: auto; object-fit: contain; }
@@ -279,7 +282,7 @@ strong { font-weight: 600; }
 /* the concept work: three smaller pictures, with the text below */
 .plate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--col-gap); }
 .plate { display: block; color: var(--ink); text-decoration: none; }
-.plate-photo { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; }
+.plate-photo { aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 20px; }
 .work-page .plate .work-title { font-size: clamp(22px, 1.9vw, 27px); }
 .plate .work-desc { margin-top: 8px; font-size: 16px; }
 .plate .skills { margin-top: 10px; font-size: 14px; }
@@ -288,13 +291,18 @@ strong { font-weight: 600; }
 
 :is(.banner, .plate):is(:hover, :focus-visible) :is(.banner-photo, .plate-photo) img { scale: 1.02; }
 
-/* Banners arrive with a short slide up, together with their text. They are never hidden. */
-.js .work-page [data-reveal] { opacity: 1; translate: 0 14px; transition: translate 0.4s ease-out; }
+/* Projects rise into place from below as the page scrolls to them, each as one piece. They are never faded. */
+.js .work-page [data-reveal] { opacity: 1; translate: 0 90px; transition: translate 0.7s var(--ease-out); }
 .js .work-page [data-reveal].is-in { translate: 0 0; }
 
+@media (min-width: 1241px) { [data-world="ithacard"] .banner-text { max-width: 54%; } } /* clear of the phone */
+@media (max-width: 1240px) {
+  .banner-half .banner { min-height: 420px; }
+  [data-world="ithacard"] .work-desc { max-width: none; }
+}
 @media (max-width: 1000px) {
-  .banner-grid { --banner-h: 400px; }
-  .banner-half .banner { min-height: 470px; }
+  .banner-grid { --banner-h: 290px; }
+  .banner-half .banner { min-height: 460px; }
 }
 @media (max-width: 760px) {
   .plate-grid { grid-template-columns: 1fr; }
@@ -307,7 +315,7 @@ strong { font-weight: 600; }
 }
 @media (max-width: 600px) {
   .banner-half { grid-column: 1 / -1; }
-  .banner-half .banner { min-height: 400px; }
+  .banner-half .banner { min-height: 300px; }
   [data-world="ithacard"].banner-half .banner { min-height: max(430px, 122vw); }
   [data-world="mof"] .banner { --focus: 60% 50%; }
 }
