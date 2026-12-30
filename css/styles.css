@@ -157,8 +157,8 @@ strong { font-weight: 600; }
 .mila { position: relative; width: 100%; overflow: hidden; }
 .mila-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .mila-stage svg { position: absolute; inset: 0; overflow: visible; }
-.mila--hero { grid-column: 1 / -1; width: min(62%, 980px); margin: 0 0 clamp(16px, 2.4vw, 36px) 7%; aspect-ratio: 1680 / 775; }
-.prologue-note { grid-column: 7 / 13; grid-row: 2; font-family: var(--font-voice); font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; }
+.mila--hero { grid-column: 1 / -1; width: min(62%, 980px); margin: 0 0 clamp(16px, 2.4vw, 36px) 1%; aspect-ratio: 1680 / 775; }
+.prologue-note { grid-column: 7 / 13; grid-row: 2; font-family: var(--font-voice); font-size: clamp(18px, 1.35vw, 20px); line-height: 1.55; }
 .prologue-note p { margin: 0; }
 .prologue-go { grid-column: 1 / 7; grid-row: 2; justify-self: start; align-self: end; margin: 0 0 0 -10px; padding: 8px 10px; }
 /* pen marks on the note: a ring and two underlines */
@@ -174,8 +174,7 @@ strong { font-weight: 600; }
 /* three featured projects, as cards */
 .featured { scroll-margin-top: 48px; padding: 0 var(--gutter) clamp(72px, 10vw, 128px); }
 .featured-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
-  padding-top: 28px; margin-bottom: 36px; border-top: 1px solid var(--hair);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 36px;
 }
 
 /* — the work: all eight projects in one place, each with its name, what it was, and its skills — */
@@ -804,7 +803,7 @@ strong { font-weight: 600; }
 
 /* — smaller screens — */
 @media (max-width: 960px) {
-  .mila--hero { width: 78%; margin-left: 3%; }
+  .mila--hero { width: 78%; margin-left: -3%; }
   .prologue-go { grid-column: 1 / -1; grid-row: auto; }
   .prologue-note { grid-column: 1 / -1; grid-row: auto; max-width: 34em; margin-bottom: 28px; }
   .case-hero, .case-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
@@ -827,7 +826,7 @@ strong { font-weight: 600; }
   .nav-long { display: none; }
   .nav-short { display: inline; }
   .prologue { padding-top: 88px; }
-  .mila--hero { width: 92%; margin: 0 0 20px; }
+  .mila--hero { width: 92%; margin: 0 0 20px -4%; }
   .featured-head { margin-bottom: 28px; }
   .work-page { padding-top: 112px; }
   .work-grid { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
